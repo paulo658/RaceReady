@@ -1,0 +1,288 @@
+/* Variables */
+:root {
+  --fondo: #1e1e1e;
+  --tarjeta: #2a2a2a;
+  --naranja: #ff5a1f;
+  --azul: #1b3a5c;
+  --turquesa: #2ec4b6;
+  --texto: #ffffff;
+  --texto-suave: #b5b5b5;
+  --error: #ff8a80;
+}
+
+/* Base */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--fondo);
+  color: var(--texto);
+  font-family: Inter, sans-serif;
+  line-height: 1.5;
+}
+
+h1 {
+  margin: 0;
+  color: var(--naranja);
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--turquesa);
+  outline-offset: 2px;
+}
+
+/* Contenedor de cada página. Deja hueco abajo para el menú */
+.pantalla {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 24px 20px 96px;
+}
+
+/* Cabecera: flecha para volver y título */
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.volver {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--turquesa);
+  font-size: 1.6rem;
+  text-decoration: none;
+}
+
+/* Tarjetas */
+.tarjeta {
+  margin-bottom: 16px;
+  padding: 16px;
+  background-color: var(--tarjeta);
+  border-radius: 12px;
+}
+
+.subtitulo {
+  margin: 0 0 8px;
+  color: var(--turquesa);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Formularios */
+.campo {
+  margin-bottom: 16px;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  background-color: var(--tarjeta);
+  border: 1px solid var(--texto-suave);
+  border-radius: 8px;
+  color: var(--texto);
+  font: inherit;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  border-color: var(--turquesa);
+  outline: 1px solid var(--turquesa);
+}
+
+/* Botones: sirven para button y para enlaces */
+.boton-naranja,
+.boton-azul {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton-naranja {
+  background-color: var(--naranja);
+}
+
+.boton-azul {
+  background-color: var(--azul);
+}
+
+.boton-naranja:disabled,
+.boton-azul:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.enlace {
+  display: inline-block;
+  padding: 10px 0;
+  color: var(--turquesa);
+}
+
+/* Pestañas */
+.pestanas {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.pestanas a,
+.pestanas button {
+  flex: 1;
+  min-height: 44px;
+  padding: 10px 4px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid var(--tarjeta);
+  color: var(--texto-suave);
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pestanas .actual {
+  border-bottom-color: var(--turquesa);
+  color: var(--turquesa);
+}
+
+/* Menú inferior fijo: cada enlace lleva un svg y un texto */
+.menu-inferior {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  max-width: 430px;
+  margin: 0 auto;
+  background-color: var(--tarjeta);
+}
+
+.menu-inferior a {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 64px;
+  color: var(--texto-suave);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.menu-inferior svg {
+  width: 24px;
+  height: 24px;
+}
+
+.menu-inferior .actual {
+  color: var(--turquesa);
+}
+
+/* Mensajes: si están vacíos no ocupan sitio */
+.mensaje {
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.mensaje-error {
+  color: var(--error);
+}
+
+.mensaje:empty,
+.mensaje-error:empty {
+  display: none;
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* Pantallas de acceso */
+.portada,
+.acceso {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 24px;
+}
+
+.portada {
+  align-items: center;
+  color: var(--texto);
+  text-align: center;
+  text-decoration: none;
+}
+
+/* El degradado oscurece la foto. Si falta la foto, queda el color de fondo */
+.portada {
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../img/fondo-inicio.jpg') center / cover no-repeat var(--fondo);
+}
+
+.fondo-login {
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../img/fondo-login.jpg') center / cover no-repeat var(--fondo);
+}
+
+.logo {
+  display: block;
+  width: 120px;
+  max-width: 100%;
+  margin: 0 auto 24px;
+}
+
+.portada h1 {
+  margin-bottom: 8px;
+  color: var(--texto);
+  font-size: 2.6rem;
+}
+
+.portada h1 span {
+  color: var(--naranja);
+}
+
+.acceso h1 {
+  margin-bottom: 8px;
+}
+
+.acceso .cabecera h1 {
+  margin-bottom: 0;
+}
+
+.acceso .enlace {
+  align-self: center;
+}

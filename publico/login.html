@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión - RaceReady</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="pantalla acceso fondo-login">
+    <img class="logo" src="img/logo.svg" alt="">
+    <h1>Iniciar sesión</h1>
+    <p>Accede a tu cuenta para continuar</p>
+
+    <form id="form-login" method="post">
+      <div class="campo">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+      </div>
+
+      <div class="campo">
+        <label for="clave">Contraseña</label>
+        <input type="password" id="clave" name="clave" autocomplete="current-password" required>
+      </div>
+
+      <!-- Aquí se escribirá el error si falla el acceso -->
+      <p class="mensaje-error" role="alert"></p>
+
+      <a class="enlace" href="recuperar.html">Recuperar contraseña</a>
+
+      <button class="boton-naranja" type="submit">Iniciar sesión</button>
+    </form>
+
+    <a class="enlace" href="registro.html">¿No tienes cuenta? Regístrate</a>
+  </main>
+</body>
+</html>
