@@ -286,3 +286,96 @@ button:focus-visible {
 .acceso .enlace {
   align-self: center;
 }
+
+/* Tarjetas que son un enlace entero */
+a.tarjeta {
+  display: block;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.tarjeta p {
+  margin: 0;
+}
+
+/* Fila: contenido a la izquierda y flecha, círculo o casilla a la derecha */
+.tarjeta.fila,
+.fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.flecha {
+  color: var(--turquesa);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+/* Texto secundario dentro de una tarjeta */
+.detalle {
+  color: var(--texto-suave);
+}
+
+/* Número grande, por ejemplo la cuenta atrás */
+.numero-grande {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Círculo con el porcentaje de progreso */
+.circulo {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  border: 6px solid var(--turquesa);
+  border-radius: 50%;
+  color: var(--turquesa);
+  font-weight: 700;
+}
+
+/* Enlace pequeño, por ejemplo Modificar */
+.enlace-pequeno {
+  padding: 12px 0;
+  font-size: 0.9rem;
+}
+
+/* Cronómetro con punto rojo */
+.cronometro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px 0;
+  font-size: 3rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.punto-rojo {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  background-color: #ff3b30;
+  border-radius: 50%;
+}
+
+/* Casilla para marcar un ejercicio */
+.casilla {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  accent-color: var(--turquesa);
+  cursor: pointer;
+}
+
+label.tarjeta {
+  cursor: pointer;
+}

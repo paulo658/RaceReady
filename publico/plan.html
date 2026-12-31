@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan semanal - RaceReady</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="pantalla">
+    <header class="cabecera">
+      <a class="volver" href="dashboard.html" aria-label="Volver">&larr;</a>
+      <h1>Plan semanal</h1>
+    </header>
+
+    <!-- Una tarjeta por día. El número de ?dia= va de 1 (lunes) a 7 (domingo) -->
+    <section id="lista-dias">
+      <a class="tarjeta fila" id="dia-1" href="entrenamiento.html?dia=1">
+        <div>
+          <h2 class="subtitulo">Lunes</h2>
+          <p id="tipo-dia-1">Fuerza + Metcon</p>
+        </div>
+        <span class="flecha" aria-hidden="true">&rsaquo;</span>
+      </a>
+
+      <a class="tarjeta fila" id="dia-2" href="entrenamiento.html?dia=2">
+        <div>
+          <h2 class="subtitulo">Martes</h2>
+          <p id="tipo-dia-2">Movilidad + Cardio</p>
+        </div>
+        <span class="flecha" aria-hidden="true">&rsaquo;</span>
+      </a>
+
+      <a class="tarjeta fila" id="dia-3" href="entrenamiento.html?dia=3">
+        <div>
+          <h2 class="subtitulo">Miércoles</h2>
+          <p id="tipo-dia-3">Fuerza</p>
+        </div>
+        <span class="flecha" aria-hidden="true">&rsaquo;</span>
+      </a>
+
+      <a class="tarjeta fila" id="dia-4" href="entrenamiento.html?dia=4">
+        <div>
+          <h2 class="subtitulo">Jueves</h2>
+          <p id="tipo-dia-4">Metcon</p>
+        </div>
+        <span class="flecha" aria-hidden="true">&rsaquo;</span>
+      </a>
+
+      <!-- El día de descanso no es un enlace -->
+      <div class="tarjeta fila" id="dia-5">
+        <div>
+          <h2 class="subtitulo">Viernes</h2>
+          <p class="detalle" id="tipo-dia-5">Descanso</p>
+        </div>
+      </div>
+
+      <a class="tarjeta fila" id="dia-6" href="entrenamiento.html?dia=6">
+        <div>
+          <h2 class="subtitulo">Sábado</h2>
+          <p id="tipo-dia-6">Cardio</p>
+        </div>
+        <span class="flecha" aria-hidden="true">&rsaquo;</span>
+      </a>
+
+      <a class="tarjeta fila" id="dia-7" href="entrenamiento.html?dia=7">
+        <div>
+          <h2 class="subtitulo">Domingo</h2>
+          <p id="tipo-dia-7">Movilidad</p>
+        </div>
+        <span class="flecha" aria-hidden="true">&rsaquo;</span>
+      </a>
+    </section>
+
+    <a class="boton-azul" id="boton-crear-plan" href="crear-plan.html">Crear plan</a>
+  </main>
+
+  <nav class="menu-inferior" aria-label="Menú principal">
+    <a href="dashboard.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>
+      <span>Inicio</span>
+    </a>
+    <a class="actual" href="plan.html" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <span>Plan</span>
+    </a>
+    <a href="entrenamiento.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6v12M17 6v12M3 9v6M21 9v6M7 12h10"/></svg>
+      <span>Entreno</span>
+    </a>
+    <a href="progreso.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg>
+      <span>Progreso</span>
+    </a>
+    <a href="perfil.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span>Más</span>
+    </a>
+  </nav>
+</body>
+</html>

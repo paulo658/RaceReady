@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrenamiento del día - RaceReady</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="pantalla">
+    <header class="cabecera">
+      <a class="volver" href="plan.html" aria-label="Volver">&larr;</a>
+      <h1>Entrenamiento del día</h1>
+    </header>
+
+    <!-- Días de la semana. El número de ?dia= va de 1 (lunes) a 7 (domingo) -->
+    <nav class="pestanas" id="lista-dias" aria-label="Días de la semana">
+      <a class="actual" id="dia-1" href="entrenamiento.html?dia=1" aria-label="Lunes" aria-current="page">L</a>
+      <a id="dia-2" href="entrenamiento.html?dia=2" aria-label="Martes">M</a>
+      <a id="dia-3" href="entrenamiento.html?dia=3" aria-label="Miércoles">X</a>
+      <a id="dia-4" href="entrenamiento.html?dia=4" aria-label="Jueves">J</a>
+      <a id="dia-5" href="entrenamiento.html?dia=5" aria-label="Viernes">V</a>
+      <a id="dia-6" href="entrenamiento.html?dia=6" aria-label="Sábado">S</a>
+      <a id="dia-7" href="entrenamiento.html?dia=7" aria-label="Domingo">D</a>
+    </nav>
+
+    <!-- Resumen de la sesión -->
+    <section class="tarjeta" id="tarjeta-sesion">
+      <h2 class="subtitulo" id="sesion-tipo">Fuerza + Metcon</h2>
+      <p><span id="sesion-dia">Lunes</span> · <span id="sesion-minutos">60</span> min</p>
+    </section>
+
+    <!-- Una tarjeta por ejercicio -->
+    <section id="lista-ejercicios">
+      <article class="tarjeta fila" id="ejercicio-1">
+        <div>
+          <h2 class="subtitulo" id="nombre-ejercicio-1">Sentadilla trasera</h2>
+          <p id="series-ejercicio-1">4 x 6-8</p>
+          <p class="detalle" id="peso-ejercicio-1">80 kg</p>
+        </div>
+        <a class="enlace enlace-pequeno" id="modificar-ejercicio-1" href="modificar-entrenamiento.html?dia=1&amp;id=1" aria-label="Modificar Sentadilla trasera">Modificar</a>
+      </article>
+
+      <article class="tarjeta fila" id="ejercicio-2">
+        <div>
+          <h2 class="subtitulo" id="nombre-ejercicio-2">Press banca</h2>
+          <p id="series-ejercicio-2">4 x 8-10</p>
+          <p class="detalle" id="peso-ejercicio-2">60 kg</p>
+        </div>
+        <a class="enlace enlace-pequeno" id="modificar-ejercicio-2" href="modificar-entrenamiento.html?dia=1&amp;id=2" aria-label="Modificar Press banca">Modificar</a>
+      </article>
+
+      <article class="tarjeta fila" id="ejercicio-3">
+        <div>
+          <h2 class="subtitulo" id="nombre-ejercicio-3">Dominadas</h2>
+          <p id="series-ejercicio-3">4 x 8-10</p>
+          <p class="detalle" id="peso-ejercicio-3">Sin peso</p>
+        </div>
+        <a class="enlace enlace-pequeno" id="modificar-ejercicio-3" href="modificar-entrenamiento.html?dia=1&amp;id=3" aria-label="Modificar Dominadas">Modificar</a>
+      </article>
+    </section>
+
+    <a class="boton-azul" id="boton-iniciar" href="en-entrenamiento.html?dia=1">Iniciar entrenamiento</a>
+  </main>
+
+  <nav class="menu-inferior" aria-label="Menú principal">
+    <a href="dashboard.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>
+      <span>Inicio</span>
+    </a>
+    <a href="plan.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <span>Plan</span>
+    </a>
+    <a class="actual" href="entrenamiento.html" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6v12M17 6v12M3 9v6M21 9v6M7 12h10"/></svg>
+      <span>Entreno</span>
+    </a>
+    <a href="progreso.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg>
+      <span>Progreso</span>
+    </a>
+    <a href="perfil.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span>Más</span>
+    </a>
+  </nav>
+</body>
+</html>

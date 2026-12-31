@@ -9,16 +9,17 @@ El proyecto está en desarrollo.
 **Hecho:**
 
 - Portada y pantallas de iniciar sesión, crear cuenta y recuperar contraseña (solo el diseño).
+- Pantallas de inicio, plan semanal, entrenamiento del día y cronómetro (solo el diseño, con datos de ejemplo).
 - Hoja de estilos común.
 - Base de datos con datos iniciales.
 
 **Pendiente:**
 
 - El servidor: `package.json` apunta a `servidor/servidor.js`, que todavía no existe.
-- El JavaScript del navegador: los formularios aún no inician sesión ni crean cuentas.
+- El JavaScript del navegador: los formularios aún no inician sesión ni crean cuentas, el cronómetro no avanza y los datos de las pantallas son fijos.
 - La recuperación de contraseña: la página avisa de que estará disponible más adelante.
 - Las imágenes `logo.svg`, `fondo-inicio.jpg` y `fondo-login.jpg`, que se usan en las páginas pero no están en `publico/img/`.
-- El resto de pantallas y la API descritas en `PROYECTO.md`.
+- El resto de pantallas y la API descritas en `PROYECTO.md`. Ya hay enlaces a algunas páginas que aún no existen: `progreso.html`, `perfil.html`, `competiciones.html`, `crear-plan.html` y `modificar-entrenamiento.html`.
 
 ## Archivos
 
@@ -32,6 +33,10 @@ El proyecto está en desarrollo.
 | `publico/login.html` | Formulario para iniciar sesión |
 | `publico/registro.html` | Formulario para crear una cuenta |
 | `publico/recuperar.html` | Aviso de que la función aún no está disponible |
+| `publico/dashboard.html` | Inicio: competición activa, cuenta atrás, próximo entrenamiento y progreso |
+| `publico/plan.html` | Plan semanal, con una tarjeta por día |
+| `publico/entrenamiento.html` | Entrenamiento de un día: tipo, duración y ejercicios con series y peso |
+| `publico/en-entrenamiento.html` | Cronómetro y casillas para marcar los ejercicios hechos |
 | `publico/css/estilos.css` | Colores, botones, formularios, menú y demás estilos |
 | `publico/img/` | Carpeta para las imágenes, ahora vacía |
 | `sql/raceready.sql` | Crea la base de datos y añade los datos iniciales |
@@ -40,7 +45,7 @@ El proyecto está en desarrollo.
 
 ### Ver las pantallas
 
-Abre `publico/index.html` en el navegador. No hace falta instalar nada.
+Abre `publico/index.html` en el navegador para ver la portada y el acceso. Para ver las pantallas de entrenamiento, abre directamente `publico/dashboard.html`. No hace falta instalar nada.
 
 ### Crear la base de datos
 
@@ -63,7 +68,11 @@ Ahora mismo `npm start` falla porque falta `servidor/servidor.js`.
 
 Son HTML y CSS, sin librerías. Todas comparten `estilos.css`, que guarda los colores en variables y limita el ancho a 430px.
 
-La portada lleva a `login.html`, y desde ahí se llega a `registro.html` y `recuperar.html`. Los formularios usan las comprobaciones del navegador: campos obligatorios, formato del email y, en el registro, contraseña de entre 8 y 72 caracteres. Todavía no se comprueba que las dos contraseñas del registro coincidan.
+**Acceso:** la portada lleva a `login.html`, y desde ahí se llega a `registro.html` y `recuperar.html`. Los formularios usan las comprobaciones del navegador: campos obligatorios, formato del email y, en el registro, contraseña de entre 8 y 72 caracteres. Todavía no se comprueba que las dos contraseñas del registro coincidan.
+
+**Entrenamiento:** el recorrido es `dashboard.html` o `plan.html` → `entrenamiento.html` → `en-entrenamiento.html`. Estas cuatro páginas tienen un menú fijo abajo con Inicio, Plan, Entreno, Progreso y Más.
+
+El día se indica en la dirección con `?dia=`, de 1 (lunes) a 7 (domingo). Como aún no hay JavaScript, se ve siempre el entrenamiento de ejemplo del lunes, aunque se elija otro día. Las casillas de los ejercicios se pueden marcar, pero no se guardan, y el botón de finalizar todavía no hace nada.
 
 ### Base de datos
 

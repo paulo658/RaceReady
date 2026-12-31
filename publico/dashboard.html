@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio - RaceReady</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="pantalla">
+    <!-- Es la pantalla principal: no lleva flecha de volver -->
+    <header class="cabecera">
+      <h1>Hola, <span id="nombre-usuario">Pau</span></h1>
+    </header>
+
+    <!-- Competición activa -->
+    <a class="tarjeta fila" id="tarjeta-competicion" href="competiciones.html">
+      <div>
+        <h2 class="subtitulo">Competición activa</h2>
+        <p id="competicion-nombre">DEKA FIT</p>
+        <p class="detalle" id="competicion-fecha">18 abr 2027</p>
+      </div>
+      <span class="flecha" aria-hidden="true">&rsaquo;</span>
+    </a>
+
+    <!-- Cuenta atrás -->
+    <section class="tarjeta" id="tarjeta-cuenta-atras">
+      <h2 class="subtitulo">Cuenta atrás</h2>
+      <p class="numero-grande"><span id="dias-restantes">192</span> días</p>
+    </section>
+
+    <!-- Próximo entrenamiento -->
+    <a class="tarjeta fila" id="tarjeta-proximo" href="entrenamiento.html">
+      <div>
+        <h2 class="subtitulo">Próximo entrenamiento</h2>
+        <p id="proximo-entrenamiento">Lunes · Fuerza + Metcon</p>
+      </div>
+      <span class="flecha" aria-hidden="true">&rsaquo;</span>
+    </a>
+
+    <!-- Progreso -->
+    <a class="tarjeta fila" id="tarjeta-progreso" href="progreso.html">
+      <div>
+        <h2 class="subtitulo">Tu progreso</h2>
+        <p>Nivel actual: <span id="nivel-actual">Intermedio</span></p>
+      </div>
+      <span class="circulo" id="porcentaje-progreso">68%</span>
+    </a>
+  </main>
+
+  <nav class="menu-inferior" aria-label="Menú principal">
+    <a class="actual" href="dashboard.html" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>
+      <span>Inicio</span>
+    </a>
+    <a href="plan.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <span>Plan</span>
+    </a>
+    <a href="entrenamiento.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6v12M17 6v12M3 9v6M21 9v6M7 12h10"/></svg>
+      <span>Entreno</span>
+    </a>
+    <a href="progreso.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg>
+      <span>Progreso</span>
+    </a>
+    <a href="perfil.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span>Más</span>
+    </a>
+  </nav>
+</body>
+</html>
