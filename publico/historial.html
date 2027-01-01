@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Historial - RaceReady</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="pantalla">
+    <header class="cabecera">
+      <a class="volver" href="progreso.html" aria-label="Volver">&lsaquo;</a>
+      <h1>Historial</h1>
+    </header>
+
+    <!-- Pestañas -->
+    <div class="pestanas">
+      <button class="actual" id="pestana-historial" type="button">Historial</button>
+      <button id="pestana-detalle" type="button">Detalle del WOD</button>
+    </div>
+
+    <!-- Aviso para cuando no haya entrenamientos o falle algo -->
+    <p class="mensaje" id="mensaje" role="status"></p>
+
+    <!-- Pestaña Historial -->
+    <section id="lista-historial" aria-labelledby="pestana-historial">
+      <article class="tarjeta">
+        <h2 class="subtitulo">28 sep 2026</h2>
+        <p>Fuerza + Metcon · Completado</p>
+      </article>
+      <article class="tarjeta">
+        <h2 class="subtitulo">26 sep 2026</h2>
+        <p>Carrera · Completado</p>
+      </article>
+      <article class="tarjeta">
+        <h2 class="subtitulo">24 sep 2026</h2>
+        <p>Metcon · Completado</p>
+      </article>
+    </section>
+
+    <!-- Pestaña Detalle del WOD: empieza oculta -->
+    <section class="oculto" id="detalle-wod" aria-labelledby="pestana-detalle">
+      <article class="tarjeta">
+        <h2 class="subtitulo" id="detalle-fecha">28 sep 2026</h2>
+        <p id="detalle-tipo">Fuerza + Metcon</p>
+        <p class="detalle">Tiempo: <span id="detalle-tiempo">45:30</span></p>
+      </article>
+    </section>
+  </main>
+
+  <nav class="menu-inferior" aria-label="Menú principal">
+    <a href="dashboard.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>
+      <span>Inicio</span>
+    </a>
+    <a href="plan.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <span>Plan</span>
+    </a>
+    <a href="entrenamiento.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6v12M17 6v12M3 9v6M21 9v6M7 12h10"/></svg>
+      <span>Entreno</span>
+    </a>
+    <a class="actual" href="progreso.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg>
+      <span>Progreso</span>
+    </a>
+    <a href="perfil.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span>Más</span>
+    </a>
+  </nav>
+</body>
+</html>

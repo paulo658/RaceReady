@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progreso - RaceReady</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="pantalla">
+    <header class="cabecera">
+      <a class="volver" href="dashboard.html" aria-label="Volver">&lsaquo;</a>
+      <h1>Progreso</h1>
+    </header>
+
+    <!-- Filtros de la gráfica -->
+    <div class="campo">
+      <label for="ejercicio">Ejercicio</label>
+      <select id="ejercicio" name="ejercicio">
+        <option value="SkiErg">SkiErg</option>
+        <option value="Remo">Remo</option>
+        <option value="Carrera">Carrera</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="periodo">Periodo</label>
+      <select id="periodo" name="periodo">
+        <option value="1">Último mes</option>
+        <option value="3">Últimos 3 meses</option>
+        <option value="12">Último año</option>
+      </select>
+    </div>
+
+    <!-- Gráfica de ejemplo: si la línea baja, el tiempo mejora -->
+    <h2 class="subtitulo">Evolución de tiempo</h2>
+    <div class="tarjeta" id="grafica">
+      <svg viewBox="0 0 320 180" width="100%" role="img" aria-label="Gráfica de ejemplo: el tiempo baja de 4:30 a 4:05">
+        <!-- Líneas de fondo -->
+        <path d="M44 30H310M44 85H310M44 140H310" fill="none" stroke="#b5b5b5" stroke-width="1" opacity="0.3"/>
+        <!-- Tiempos -->
+        <g fill="#b5b5b5" font-size="12">
+          <text x="4" y="34">4:30</text>
+          <text x="4" y="89">4:15</text>
+          <text x="4" y="144">4:00</text>
+        </g>
+        <!-- Fechas -->
+        <g fill="#b5b5b5" font-size="12" text-anchor="middle">
+          <text x="60" y="168">1 sep</text>
+          <text x="137" y="168">10 sep</text>
+          <text x="214" y="168">19 sep</text>
+          <text x="291" y="168">28 sep</text>
+        </g>
+        <!-- Línea de progreso -->
+        <polyline points="60,30 137,67 214,85 291,122" fill="none" stroke="#2ec4b6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#2ec4b6">
+          <circle cx="60" cy="30" r="4"/>
+          <circle cx="137" cy="67" r="4"/>
+          <circle cx="214" cy="85" r="4"/>
+          <circle cx="291" cy="122" r="4"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Aviso para cuando no haya tiempos o falle algo -->
+    <p class="mensaje" id="mensaje" role="status"></p>
+
+    <a class="boton-azul" id="ver-historial" href="historial.html">Ver historial</a>
+  </main>
+
+  <nav class="menu-inferior" aria-label="Menú principal">
+    <a href="dashboard.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>
+      <span>Inicio</span>
+    </a>
+    <a href="plan.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <span>Plan</span>
+    </a>
+    <a href="entrenamiento.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6v12M17 6v12M3 9v6M21 9v6M7 12h10"/></svg>
+      <span>Entreno</span>
+    </a>
+    <a class="actual" href="progreso.html" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg>
+      <span>Progreso</span>
+    </a>
+    <a href="perfil.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span>Más</span>
+    </a>
+  </nav>
+</body>
+</html>

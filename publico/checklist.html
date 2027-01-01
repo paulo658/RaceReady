@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checklist - RaceReady</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="pantalla">
+    <header class="cabecera">
+      <a class="volver" href="competiciones.html" aria-label="Volver">&lsaquo;</a>
+      <h1>Checklist</h1>
+    </header>
+
+    <!-- Competición elegida -->
+    <p id="competicion">DEKA FIT · 18 abr 2027</p>
+
+    <!-- Aviso para cuando no haya elementos o falle algo -->
+    <p class="mensaje" id="mensaje" role="status"></p>
+
+    <!-- Material -->
+    <section aria-labelledby="titulo-material">
+      <h2 class="subtitulo" id="titulo-material">Material</h2>
+      <div id="lista-material">
+        <label class="tarjeta fila">
+          <span>Zapatillas</span>
+          <input class="casilla" id="elemento-1" type="checkbox" checked>
+        </label>
+        <label class="tarjeta fila">
+          <span>Ropa técnica</span>
+          <input class="casilla" id="elemento-2" type="checkbox">
+        </label>
+        <label class="tarjeta fila">
+          <span>Magnesio</span>
+          <input class="casilla" id="elemento-3" type="checkbox">
+        </label>
+      </div>
+    </section>
+
+    <!-- Nutrición -->
+    <section aria-labelledby="titulo-nutricion">
+      <h2 class="subtitulo" id="titulo-nutricion">Nutrición</h2>
+      <div id="lista-nutricion">
+        <label class="tarjeta fila">
+          <span>Gel / barritas</span>
+          <input class="casilla" id="elemento-4" type="checkbox">
+        </label>
+        <label class="tarjeta fila">
+          <span>Hidratación</span>
+          <input class="casilla" id="elemento-5" type="checkbox">
+        </label>
+        <label class="tarjeta fila">
+          <span>Comida previa</span>
+          <input class="casilla" id="elemento-6" type="checkbox">
+        </label>
+      </div>
+    </section>
+
+    <!-- Estrategia -->
+    <section aria-labelledby="titulo-estrategia">
+      <h2 class="subtitulo" id="titulo-estrategia">Estrategia</h2>
+      <div id="lista-estrategia">
+        <label class="tarjeta fila">
+          <span>Plan de carrera</span>
+          <input class="casilla" id="elemento-7" type="checkbox">
+        </label>
+        <label class="tarjeta fila">
+          <span>Ritmo</span>
+          <input class="casilla" id="elemento-8" type="checkbox">
+        </label>
+      </div>
+    </section>
+  </main>
+
+  <nav class="menu-inferior" aria-label="Menú principal">
+    <a href="dashboard.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>
+      <span>Inicio</span>
+    </a>
+    <a href="plan.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <span>Plan</span>
+    </a>
+    <a href="entrenamiento.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6v12M17 6v12M3 9v6M21 9v6M7 12h10"/></svg>
+      <span>Entreno</span>
+    </a>
+    <a href="progreso.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg>
+      <span>Progreso</span>
+    </a>
+    <a href="perfil.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span>Más</span>
+    </a>
+  </nav>
+</body>
+</html>

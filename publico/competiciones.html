@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Competiciones - RaceReady</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="pantalla">
+    <header class="cabecera">
+      <a class="volver" href="dashboard.html" aria-label="Volver">&lsaquo;</a>
+      <h1>Competiciones</h1>
+    </header>
+
+    <!-- Pestañas -->
+    <nav class="pestanas" aria-label="Competiciones">
+      <a class="actual" id="pestana-mis-competiciones" href="competiciones.html" aria-current="page">Mis competiciones</a>
+      <a id="pestana-anadir" href="nueva-competicion.html">Añadir</a>
+    </nav>
+
+    <!-- Aviso para cuando no haya competiciones o falle algo -->
+    <p class="mensaje" id="mensaje" role="status"></p>
+
+    <!-- El botón Activar va fuera del enlace para que se pueda pulsar por separado -->
+    <section id="lista-competiciones" aria-labelledby="pestana-mis-competiciones">
+      <article class="tarjeta" id="competicion-1">
+        <a class="fila" href="checklist.html?id=1" style="color: inherit; text-decoration: none;">
+          <div>
+            <h2 class="subtitulo">DEKA FIT</h2>
+            <p class="detalle">18 abr 2027 · Activa</p>
+          </div>
+          <span class="flecha" aria-hidden="true">&rsaquo;</span>
+        </a>
+      </article>
+
+      <article class="tarjeta" id="competicion-2">
+        <a class="fila" href="checklist.html?id=2" style="color: inherit; text-decoration: none;">
+          <div>
+            <h2 class="subtitulo">Hyrox Valencia</h2>
+            <p class="detalle">12 nov 2026</p>
+          </div>
+          <span class="flecha" aria-hidden="true">&rsaquo;</span>
+        </a>
+        <button class="boton-azul" id="activar-2" type="button" aria-label="Activar Hyrox Valencia" style="width: auto; min-height: 44px; margin-top: 12px; font-size: 0.9rem;">Activar</button>
+      </article>
+
+      <article class="tarjeta" id="competicion-3">
+        <a class="fila" href="checklist.html?id=3" style="color: inherit; text-decoration: none;">
+          <div>
+            <h2 class="subtitulo">CrossFit Open</h2>
+            <p class="detalle">10 mar 2027</p>
+          </div>
+          <span class="flecha" aria-hidden="true">&rsaquo;</span>
+        </a>
+        <button class="boton-azul" id="activar-3" type="button" aria-label="Activar CrossFit Open" style="width: auto; min-height: 44px; margin-top: 12px; font-size: 0.9rem;">Activar</button>
+      </article>
+    </section>
+  </main>
+
+  <nav class="menu-inferior" aria-label="Menú principal">
+    <a href="dashboard.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>
+      <span>Inicio</span>
+    </a>
+    <a href="plan.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <span>Plan</span>
+    </a>
+    <a href="entrenamiento.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6v12M17 6v12M3 9v6M21 9v6M7 12h10"/></svg>
+      <span>Entreno</span>
+    </a>
+    <a href="progreso.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg>
+      <span>Progreso</span>
+    </a>
+    <a href="perfil.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span>Más</span>
+    </a>
+  </nav>
+</body>
+</html>
