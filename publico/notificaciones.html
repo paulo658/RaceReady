@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notificaciones - RaceReady</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="pantalla">
+    <!-- Flecha para volver y título -->
+    <header class="cabecera">
+      <a class="volver" href="perfil.html" aria-label="Volver a perfil">&larr;</a>
+      <h1>Notificaciones</h1>
+    </header>
+
+    <!-- Cada name es una columna de la tabla avisos -->
+    <form id="form-avisos" method="post">
+      <label class="tarjeta fila" for="recordatorio">
+        <span>Recordatorio de entrenamiento</span>
+        <input class="interruptor" type="checkbox" id="recordatorio" name="recordatorio" checked>
+      </label>
+
+      <label class="tarjeta fila" for="plan_nuevo">
+        <span>Nuevo plan semanal disponible</span>
+        <input class="interruptor" type="checkbox" id="plan_nuevo" name="plan_nuevo" checked>
+      </label>
+
+      <label class="tarjeta fila" for="cambios_plan">
+        <span>Cambios o reajustes del plan</span>
+        <input class="interruptor" type="checkbox" id="cambios_plan" name="cambios_plan" checked>
+      </label>
+
+      <label class="tarjeta fila" for="competicion">
+        <span>Competición próxima</span>
+        <input class="interruptor" type="checkbox" id="competicion" name="competicion" checked>
+      </label>
+
+      <label class="tarjeta fila" for="record_personal">
+        <span>Récord personal o mejora de marca</span>
+        <input class="interruptor" type="checkbox" id="record_personal" name="record_personal" checked>
+      </label>
+
+      <!-- Aquí se escribirá el error si no se puede guardar -->
+      <p id="error-avisos" class="mensaje-error" role="alert"></p>
+
+      <button id="boton-guardar-avisos" class="boton-azul" type="submit">Guardar cambios</button>
+    </form>
+  </main>
+</body>
+</html>

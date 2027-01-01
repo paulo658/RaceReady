@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modificar entrenamiento - RaceReady</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="pantalla">
+    <!-- Flecha para volver y título -->
+    <header class="cabecera">
+      <a class="volver" href="plan.html" aria-label="Volver al plan">&larr;</a>
+      <h1>Modificar entrenamiento</h1>
+    </header>
+
+    <form id="form-modificar" method="post">
+      <div class="campo">
+        <label for="ejercicio_id">Ejercicio</label>
+        <!-- La lista de ejercicios se rellenará desde la base de datos -->
+        <select id="ejercicio_id" name="ejercicio_id" required>
+          <option value="">Elige un ejercicio</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="series">Series</label>
+        <input type="number" id="series" name="series" min="1" max="20" step="1" required>
+      </div>
+
+      <div class="campo">
+        <label for="cantidad">Cantidad</label>
+        <input type="text" id="cantidad" name="cantidad" maxlength="20" placeholder="6-8" required>
+      </div>
+
+      <div class="campo">
+        <label for="peso_kg">Peso en kg (opcional)</label>
+        <input type="number" id="peso_kg" name="peso_kg" min="0" max="9999.9" step="0.1">
+      </div>
+
+      <div class="campo">
+        <label for="dia">Día</label>
+        <select id="dia" name="dia" required>
+          <option value="1">Lunes</option>
+          <option value="2">Martes</option>
+          <option value="3">Miércoles</option>
+          <option value="4">Jueves</option>
+          <option value="5">Viernes</option>
+          <option value="6">Sábado</option>
+          <option value="7">Domingo</option>
+        </select>
+      </div>
+
+      <!-- Aquí se escribirá el error si no se puede guardar -->
+      <p id="error-modificar" class="mensaje-error" role="alert"></p>
+
+      <button id="boton-guardar-ejercicio" class="boton-azul" type="submit">Guardar cambios</button>
+    </form>
+  </main>
+</body>
+</html>

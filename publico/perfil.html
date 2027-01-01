@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perfil - RaceReady</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="pantalla">
+    <!-- Flecha para volver y título -->
+    <header class="cabecera">
+      <a class="volver" href="dashboard.html" aria-label="Volver a inicio">&larr;</a>
+      <h1>Perfil</h1>
+    </header>
+
+    <!-- Círculo con la inicial y nombre del usuario -->
+    <div id="avatar-perfil" class="avatar" aria-hidden="true">T</div>
+    <h2 id="nombre-perfil" class="nombre-perfil">Tu nombre</h2>
+
+    <form id="form-perfil" method="post">
+      <div class="campo">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" maxlength="80" autocomplete="name" required>
+      </div>
+
+      <div class="campo">
+        <label for="nivel">Nivel</label>
+        <select id="nivel" name="nivel" required>
+          <option value="Principiante">Principiante</option>
+          <option value="Intermedio">Intermedio</option>
+          <option value="Avanzado">Avanzado</option>
+        </select>
+      </div>
+
+      <!-- Aquí se escribirá el error si no se puede guardar -->
+      <p id="error-perfil" class="mensaje-error" role="alert"></p>
+
+      <button id="boton-guardar-perfil" class="boton-azul" type="submit">Guardar cambios</button>
+    </form>
+
+    <!-- Enlaces a otras pantallas -->
+    <nav id="opciones-perfil" class="opciones-perfil" aria-label="Opciones del perfil">
+      <a class="tarjeta fila" href="historial.html">
+        <span>Datos deportivos</span>
+        <span class="flecha" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="tarjeta fila" href="crear-plan.html">
+        <span>Crear plan</span>
+        <span class="flecha" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="tarjeta fila" href="competiciones.html">
+        <span>Competiciones</span>
+        <span class="flecha" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="tarjeta fila" href="prueba-nivel.html">
+        <span>Reajustar plan</span>
+        <span class="flecha" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="tarjeta fila" href="notificaciones.html">
+        <span>Notificaciones</span>
+        <span class="flecha" aria-hidden="true">&rarr;</span>
+      </a>
+    </nav>
+
+    <button id="boton-cerrar-sesion" class="boton-azul" type="button">Cerrar sesión</button>
+
+    <!-- El enlace abre el bloque oculto con CSS (:target) -->
+    <a id="enlace-borrar" class="enlace enlace-error" href="#zona-borrar">Borrar mi cuenta</a>
+
+    <section id="zona-borrar" class="tarjeta oculto">
+      <form id="form-borrar" method="post">
+        <p>Se borrarán tu cuenta y todos tus datos. No se puede deshacer.</p>
+
+        <div class="campo">
+          <label for="clave-borrar">Escribe tu contraseña</label>
+          <input type="password" id="clave-borrar" name="clave" maxlength="72" autocomplete="current-password" required>
+        </div>
+
+        <!-- Aquí se escribirá el error si la contraseña no es correcta -->
+        <p id="error-borrar" class="mensaje-error" role="alert"></p>
+
+        <button id="boton-confirmar-borrar" class="boton-azul" type="submit">Confirmar y borrar</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

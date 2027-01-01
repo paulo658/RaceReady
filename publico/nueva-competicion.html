@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nueva competición - RaceReady</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="pantalla">
+    <!-- Flecha para volver y título -->
+    <header class="cabecera">
+      <a class="volver" href="competiciones.html" aria-label="Volver a competiciones">&larr;</a>
+      <h1>Nueva competición</h1>
+    </header>
+
+    <form id="form-competicion" method="post">
+      <div class="campo">
+        <label for="tipo">Tipo</label>
+        <select id="tipo" name="tipo" required>
+          <option value="Hyrox">Hyrox</option>
+          <option value="CrossFit">CrossFit</option>
+          <option value="DEKA">DEKA</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" maxlength="100" required>
+      </div>
+
+      <div class="campo">
+        <label for="fecha">Fecha</label>
+        <input type="date" id="fecha" name="fecha" required>
+      </div>
+
+      <div class="campo">
+        <label for="categoria">Categoría</label>
+        <select id="categoria" name="categoria" required>
+          <option value="Open">Open</option>
+          <option value="Pro">Pro</option>
+          <option value="Dobles">Dobles</option>
+          <option value="Relevos">Relevos</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="objetivo">Objetivo</label>
+        <select id="objetivo" name="objetivo" required>
+          <option value="Terminar">Terminar</option>
+          <option value="Mejorar mi tiempo">Mejorar mi tiempo</option>
+          <option value="Competir">Competir</option>
+        </select>
+      </div>
+
+      <!-- Aquí se escribirá el error si no se puede guardar -->
+      <p id="error-competicion" class="mensaje-error" role="alert"></p>
+
+      <button id="boton-guardar-competicion" class="boton-azul" type="submit">Guardar cambios</button>
+    </form>
+  </main>
+</body>
+</html>
