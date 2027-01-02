@@ -8,90 +8,170 @@ El proyecto está en desarrollo.
 
 **Hecho:**
 
-- Portada y pantallas de iniciar sesión, crear cuenta y recuperar contraseña (solo el diseño).
-- Pantallas de inicio, plan semanal, entrenamiento del día y cronómetro (solo el diseño, con datos de ejemplo).
-- Pantallas de progreso, historial, competiciones y checklist (solo el diseño, con datos de ejemplo).
-- Pantalla de prueba de nivel (solo el diseño).
+- Diseño de las pantallas, con datos de ejemplo en varias de ellas.
 - Hoja de estilos común.
 - Base de datos con datos iniciales.
+- Servidor con la API de usuarios: registro, inicio y cierre de sesión, perfil, borrado de cuenta y avisos.
+- Prueba automática del servidor con una base de datos simulada.
 
 **Pendiente:**
 
-- El servidor: `package.json` apunta a `servidor/servidor.js`, que todavía no existe.
-- El JavaScript del navegador: los formularios aún no inician sesión, ni crean cuentas, ni guardan tiempos. El cronómetro no avanza y los datos de las pantallas son fijos.
+- El JavaScript del navegador: las pantallas todavía no usan la API. Los formularios no guardan nada, el cronómetro no avanza y los datos que se ven son fijos.
+- Las rutas de la API para planes, entrenamientos, marcas y competiciones.
 - La recuperación de contraseña: la página avisa de que estará disponible más adelante.
 - Las imágenes `logo.svg`, `fondo-inicio.jpg` y `fondo-login.jpg`, que se usan en las páginas pero no están en `publico/img/`.
-- El resto de pantallas y la API descritas en `PROYECTO.md`. Ya hay enlaces a algunas páginas que aún no existen: `perfil.html`, `nueva-competicion.html`, `crear-plan.html` y `modificar-entrenamiento.html`.
 
 ## Archivos
+
+### Configuración y documentación
 
 | Archivo | Qué hace |
 |---|---|
 | `PROYECTO.md` | Reglas del proyecto: tecnologías, diseño, páginas, API y seguridad |
 | `package.json` | Dependencias y comando de arranque |
+| `package-lock.json` | Versiones exactas de las dependencias |
 | `.env.example` | Archivo de ejemplo para la configuración |
+| `.env` | Configuración privada. No se debe compartir |
 | `.gitignore` | Archivos que Git no debe subir |
+
+### Servidor, base de datos y pruebas
+
+| Archivo | Qué hace |
+|---|---|
+| `servidor/servidor.js` | Arranca el servidor, muestra las páginas y gestiona los errores |
+| `servidor/conexion.js` | Crea la conexión con MySQL |
+| `servidor/sesion.js` | Comprueba que el usuario ha iniciado sesión |
+| `servidor/rutas/usuarios.js` | Rutas de registro, acceso, perfil y avisos |
+| `sql/raceready.sql` | Crea la base de datos y añade los datos iniciales |
+| `pruebas/prueba_servidor.js` | Prueba el servidor sin tocar la base de datos real |
+
+### Páginas
+
+| Archivo | Qué hace |
+|---|---|
 | `publico/index.html` | Portada. Al pulsarla lleva a iniciar sesión |
 | `publico/login.html` | Formulario para iniciar sesión |
 | `publico/registro.html` | Formulario para crear una cuenta |
 | `publico/recuperar.html` | Aviso de que la función aún no está disponible |
 | `publico/dashboard.html` | Inicio: competición activa, cuenta atrás, próximo entrenamiento y progreso |
 | `publico/plan.html` | Plan semanal, con una tarjeta por día |
+| `publico/crear-plan.html` | Formulario para crear un plan: nombre, objetivo y duración |
 | `publico/entrenamiento.html` | Entrenamiento de un día: tipo, duración y ejercicios con series y peso |
+| `publico/modificar-entrenamiento.html` | Formulario con ejercicio, series, cantidad, peso y día |
 | `publico/en-entrenamiento.html` | Cronómetro y casillas para marcar los ejercicios hechos |
 | `publico/progreso.html` | Gráfica de tiempos, con filtros por ejercicio y periodo |
 | `publico/historial.html` | Lista de entrenamientos hechos y detalle de un WOD |
 | `publico/competiciones.html` | Lista de competiciones, con la activa señalada |
+| `publico/nueva-competicion.html` | Formulario para añadir una competición |
 | `publico/checklist.html` | Lista de preparación de una competición: material, nutrición y estrategia |
 | `publico/prueba-nivel.html` | Formulario para apuntar tiempos de 1.000 m en SkiErg, remo y carrera |
+| `publico/perfil.html` | Nombre, nivel, enlaces a otras pantallas, cerrar sesión y borrar la cuenta |
+| `publico/notificaciones.html` | Interruptores para elegir los avisos |
 | `publico/css/estilos.css` | Colores, botones, formularios, menú y demás estilos |
 | `publico/img/` | Carpeta para las imágenes, ahora vacía |
-| `sql/raceready.sql` | Crea la base de datos y añade los datos iniciales |
 
 ## Cómo se ejecuta
 
-### Ver las pantallas
+Necesitas Node.js 20.6 o superior y MySQL.
 
-Abre `publico/index.html` en el navegador para ver la portada y el acceso. Para ver las pantallas interiores, abre directamente `publico/dashboard.html` y usa el menú de abajo. También puedes abrir por separado `publico/competiciones.html` y `publico/prueba-nivel.html`. No hace falta instalar nada.
-
-### Crear la base de datos
+### 1. Crear la base de datos
 
 Importa `sql/raceready.sql` una sola vez en phpMyAdmin o MySQL Workbench. Para empezar de cero, borra la base de datos `raceready` y vuelve a importarlo.
 
-### Arrancar el servidor (cuando esté creado)
+### 2. Preparar la configuración
 
-Necesita Node.js 20.6 o superior, MySQL y un archivo `.env` con la configuración.
+Crea un archivo `.env` en la carpeta principal con estas variables:
+
+| Variable | Para qué sirve |
+|---|---|
+| `DB_SERVIDOR` | Dirección de MySQL |
+| `DB_PUERTO` | Puerto de MySQL. Si falta, se usa 3306 |
+| `DB_USUARIO` | Usuario de MySQL |
+| `DB_CLAVE` | Contraseña de MySQL |
+| `DB_NOMBRE` | Nombre de la base de datos |
+| `SECRETO_SESION` | Texto secreto para firmar las sesiones. Es obligatorio |
+| `PUERTO` | Puerto de la web. Si falta, se usa 3000 |
+
+### 3. Arrancar el servidor
 
 ```bash
 npm install
 npm start
 ```
 
-Ahora mismo `npm start` falla porque falta `servidor/servidor.js`.
+Abre `http://127.0.0.1:3000` en el navegador, o cambia el 3000 por tu puerto. Solo se puede entrar desde el mismo ordenador.
+
+### Ver solo las pantallas
+
+Para ver el diseño no hace falta instalar nada: abre `publico/index.html` o `publico/dashboard.html` en el navegador.
+
+### Pasar la prueba
+
+Después de `npm install`:
+
+```bash
+node pruebas/prueba_servidor.js
+```
+
+Cada caso muestra `BIEN` o `FALLO`. No necesita MySQL ni el archivo `.env`.
 
 ## Cómo funciona por dentro
 
+### Servidor
+
+Usa Node.js y Express. `servidor.js` muestra los archivos de `publico/` y envía a `rutas/usuarios.js` las peticiones que empiezan por `/api`. Las respuestas de la API son JSON.
+
+| Método | Ruta | Qué hace | Necesita sesión |
+|---|---|---|---|
+| POST | `/api/registro` | Crea la cuenta e inicia sesión | No |
+| POST | `/api/login` | Inicia sesión | No |
+| POST | `/api/logout` | Cierra la sesión | Sí |
+| GET | `/api/yo` | Devuelve el perfil | Sí |
+| PUT | `/api/yo` | Cambia el nombre y el nivel | Sí |
+| DELETE | `/api/yo` | Borra la cuenta. Pide la contraseña | Sí |
+| GET | `/api/avisos` | Devuelve los avisos elegidos | Sí |
+| PUT | `/api/avisos` | Cambia los avisos | Sí |
+
+**Seguridad:**
+
+- De la contraseña solo se guarda su hash, hecho con `bcryptjs`.
+- El registro y el inicio de sesión admiten 10 intentos cada 15 minutos, con un contador para cada uno.
+- Las rutas privadas responden con un error 401 si no hay sesión.
+- Las consultas a MySQL separan los datos del texto SQL.
+- Los datos JSON enviados no pueden pasar de 20 KB.
+- Los detalles de los errores inesperados salen en la consola, no en la respuesta.
+
+Las sesiones se guardan en la memoria del servidor, así que se pierden al reiniciarlo.
+
+### Dependencias
+
+- `express`: servidor web.
+- `mysql2`: conexión con MySQL.
+- `express-session`: sesiones de usuario.
+- `bcryptjs`: hash de las contraseñas.
+- `express-rate-limit`: límite de intentos de acceso.
+
 ### Páginas
 
-Son HTML y CSS, sin librerías. Todas comparten `estilos.css`, que guarda los colores en variables y limita el ancho a 430px. Las pantallas interiores tienen un menú fijo abajo con Inicio, Plan, Entreno, Progreso y Más. El enlace Más todavía no funciona porque falta `perfil.html`.
+Son HTML y CSS, sin librerías. Todas comparten `estilos.css`, que guarda los colores en variables y limita el ancho a 430px. Las pantallas principales tienen un menú fijo abajo con Inicio, Plan, Entreno, Progreso y Más.
 
-**Acceso:** la portada lleva a `login.html`, y desde ahí se llega a `registro.html` y `recuperar.html`. Los formularios usan las comprobaciones del navegador: campos obligatorios, formato del email y, en el registro, contraseña de entre 8 y 72 caracteres. Todavía no se comprueba que las dos contraseñas del registro coincidan.
+**Acceso:** la portada lleva a `login.html`, y desde ahí se llega a `registro.html` y `recuperar.html`. Los formularios usan las comprobaciones del navegador. Todavía no se comprueba que las dos contraseñas del registro coincidan.
 
-**Entrenamiento:** el recorrido es `dashboard.html` o `plan.html` → `entrenamiento.html` → `en-entrenamiento.html`.
+**Entrenamiento:** el recorrido es `dashboard.html` o `plan.html` → `entrenamiento.html` → `en-entrenamiento.html`. El día se indica con `?dia=`, de 1 (lunes) a 7 (domingo), pero por ahora se ve siempre el ejemplo del lunes. En `modificar-entrenamiento.html`, la lista de ejercicios aún está vacía.
 
-El día se indica en la dirección con `?dia=`, de 1 (lunes) a 7 (domingo). Como aún no hay JavaScript, se ve siempre el entrenamiento de ejemplo del lunes, aunque se elija otro día. Las casillas de los ejercicios se pueden marcar, pero no se guardan, y el botón de finalizar todavía no hace nada.
+**Progreso:** el recorrido es `progreso.html` → `historial.html`. La gráfica es un dibujo SVG fijo: si la línea baja, el tiempo mejora. Los filtros todavía no la cambian y la pestaña "Detalle del WOD" aún no se puede abrir.
 
-**Progreso:** el recorrido es `progreso.html` → `historial.html`. La gráfica es un dibujo SVG fijo: si la línea baja, el tiempo mejora. Cambiar los filtros todavía no cambia la gráfica. En el historial, la pestaña "Detalle del WOD" está oculta y aún no se puede abrir.
+**Competiciones:** el recorrido es `competiciones.html` → `checklist.html`. La competición se indica con `?id=`, pero por ahora se ve siempre el ejemplo de DEKA FIT. Las casillas se pueden marcar, pero no se guardan.
 
-**Competiciones:** el recorrido es `competiciones.html` → `checklist.html`. La competición se indica en la dirección con `?id=`, pero por ahora se ve siempre la checklist de ejemplo de DEKA FIT. Las casillas se pueden marcar, pero no se guardan, y el botón Activar todavía no hace nada.
+**Prueba de nivel:** cada prueba tiene minutos y segundos. Ningún campo es obligatorio, así que se puede rellenar solo una.
 
-**Prueba de nivel:** cada prueba tiene un campo de minutos y otro de segundos, de 0 a 59. Ningún campo es obligatorio, así que se puede rellenar solo una prueba. Los resultados aún no se guardan.
+**Perfil:** enlaza con el historial, crear plan, competiciones, prueba de nivel y notificaciones. La zona para borrar la cuenta está oculta y se abre al pulsar su enlace.
 
 ### Base de datos
 
 Tiene 11 tablas:
 
-- **Usuarios:** `usuarios` y `avisos`. De la contraseña solo se guarda su hash.
+- **Usuarios:** `usuarios` y `avisos`.
 - **Ejercicios:** `ejercicios` y `estaciones_hyrox`.
 - **Planes:** `planes`, `sesiones` (una por día, de 1 lunes a 7 domingo) y `sesion_ejercicios`.
 - **Progreso:** `entrenamientos` (historial) y `marcas` (tiempos).
@@ -99,14 +179,4 @@ Tiene 11 tablas:
 
 Incluye 40 ejercicios, las 8 estaciones de Hyrox y un plan semanal de plantilla, que es el que no tiene usuario (`usuario_id` vacío).
 
-Al borrar un usuario se borran también sus planes, entrenamientos, marcas, competiciones y avisos.
-
-### Servidor previsto
-
-Según `PROYECTO.md`, el navegador hablará con un servidor de Node.js y Express mediante una API en JSON, y el servidor consultará MySQL. Las dependencias ya están en `package.json`:
-
-- `express`: servidor web.
-- `mysql2`: conexión con MySQL.
-- `express-session`: sesiones de usuario.
-- `bcryptjs`: hash de las contraseñas.
-- `express-rate-limit`: límite de intentos de acceso.
+Al crear una cuenta se guardan juntos el usuario y sus avisos: si algo falla, no se guarda ninguno. Al borrar un usuario se borran también sus planes, entrenamientos, marcas, competiciones y avisos.
