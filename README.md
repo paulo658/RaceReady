@@ -13,13 +13,14 @@ El proyecto está en desarrollo.
 - Base de datos con datos iniciales.
 - API de usuarios: registro, inicio y cierre de sesión, perfil, borrado de cuenta y avisos.
 - API del plan: lista de ejercicios, plan activo, crear un plan y modificar un ejercicio.
-- JavaScript de las páginas de inicio de sesión, registro, perfil, notificaciones, plan semanal, crear plan, entrenamiento y modificar entrenamiento, que ya usan la API.
+- API de competiciones: lista, crear, activar una y checklist.
+- JavaScript de las páginas de inicio de sesión, registro, perfil, notificaciones, plan semanal, crear plan, entrenamiento, modificar entrenamiento, competiciones, nueva competición y checklist, que ya usan la API.
 - Pruebas automáticas del servidor y del JavaScript del navegador, con datos simulados.
 
 **Pendiente:**
 
-- El JavaScript de las demás pantallas: sus formularios no guardan nada, el cronómetro no avanza y los datos que se ven son fijos.
-- Las rutas de la API para el historial de entrenamientos, las marcas y las competiciones.
+- El JavaScript de las demás pantallas (inicio, en entrenamiento, progreso, historial y prueba de nivel): no guardan nada, el cronómetro no avanza y los datos que se ven son fijos.
+- Las rutas de la API para el historial de entrenamientos y las marcas.
 - El envío de avisos: por ahora solo se guarda qué avisos quiere el usuario.
 - La recuperación de contraseña: la página avisa de que estará disponible más adelante.
 - Las imágenes `logo.svg`, `fondo-inicio.jpg` y `fondo-login.jpg`, que se usan en las páginas pero no están en `publico/img/`.
@@ -46,10 +47,12 @@ El proyecto está en desarrollo.
 | `servidor/sesion.js` | Comprueba que el usuario ha iniciado sesión |
 | `servidor/rutas/usuarios.js` | Rutas de registro, acceso, perfil y avisos |
 | `servidor/rutas/plan.js` | Rutas de los ejercicios y del plan de entrenamiento |
+| `servidor/rutas/competiciones.js` | Rutas de las competiciones y de su checklist |
 | `sql/raceready.sql` | Crea la base de datos y añade los datos iniciales |
 | `pruebas/prueba_servidor.js` | Prueba el servidor sin tocar la base de datos real |
 | `pruebas/prueba_publico_js.js` | Prueba archivos de `publico/js/` con una página y un servidor falsos |
 | `pruebas/prueba_plan.js` | Prueba el servidor, las rutas del plan y las 4 páginas del plan y el entrenamiento |
+| `pruebas/prueba_competiciones.js` | Prueba el servidor, las rutas de competiciones y sus 3 páginas |
 
 ### Páginas
 
@@ -89,6 +92,9 @@ El proyecto está en desarrollo.
 | `publico/js/crear-plan.js` | Envía el formulario para crear un plan |
 | `publico/js/entrenamiento.js` | Muestra la sesión de un día y sus ejercicios |
 | `publico/js/modificar-entrenamiento.js` | Carga un ejercicio del plan y guarda sus cambios |
+| `publico/js/competiciones.js` | Muestra las competiciones y permite activar una |
+| `publico/js/nueva-competicion.js` | Envía el formulario para añadir una competición |
+| `publico/js/checklist.js` | Muestra la checklist de una competición y guarda las casillas |
 
 ## Cómo se ejecuta
 
@@ -123,15 +129,16 @@ Abre `http://127.0.0.1:3000` en el navegador, o cambia el 3000 por tu puerto. So
 
 ### Ver solo las pantallas
 
-Para ver el diseño no hace falta instalar nada: abre `publico/index.html` o `publico/dashboard.html` en el navegador. Sin el servidor no funcionan las páginas que usan la API: inicio de sesión, registro, perfil, notificaciones, plan, crear plan, entrenamiento y modificar entrenamiento.
+Para ver el diseño no hace falta instalar nada: abre `publico/index.html` o `publico/dashboard.html` en el navegador. Sin el servidor no funcionan las páginas que usan la API: inicio de sesión, registro, perfil, notificaciones, plan, crear plan, entrenamiento, modificar entrenamiento, competiciones, nueva competición y checklist.
 
 ### Pasar las pruebas
 
-Pruebas del servidor y del plan, después de `npm install`:
+Pruebas del servidor, del plan y de las competiciones, después de `npm install`:
 
 ```bash
 node pruebas/prueba_servidor.js
 node pruebas/prueba_plan.js
+node pruebas/prueba_competiciones.js
 ```
 
 Cada caso muestra `BIEN` o `FALLO`.
@@ -144,13 +151,13 @@ node pruebas/prueba_publico_js.js
 
 Cada caso muestra `BIEN` o `MAL`, y al final sale el total. Las líneas `SOLO VER` enseñan un resultado sin comprobarlo.
 
-Ninguna de las tres necesita MySQL ni el archivo `.env`.
+Ninguna de las cuatro necesita MySQL ni el archivo `.env`.
 
 ## Cómo funciona por dentro
 
 ### Servidor
 
-Usa Node.js y Express. `servidor.js` muestra los archivos de `publico/` y envía las peticiones que empiezan por `/api` a `rutas/usuarios.js` y `rutas/plan.js`. Si la ruta no existe, responde con un error 404. Las respuestas de la API son JSON.
+Usa Node.js y Express. `servidor.js` muestra los archivos de `publico/` y envía las peticiones que empiezan por `/api` a `rutas/usuarios.js`, `rutas/plan.js` y `rutas/competiciones.js`. Si la ruta no existe, responde con un error 404. Las respuestas de la API son JSON.
 
 **Usuarios:**
 
@@ -174,6 +181,16 @@ Usa Node.js y Express. `servidor.js` muestra los archivos de `publico/` y envía
 | POST | `/api/planes` | Crea un plan y lo deja como activo | Sí |
 | PUT | `/api/sesion-ejercicios/:id` | Cambia un ejercicio del plan o lo mueve de día | Sí |
 
+**Competiciones:**
+
+| Método | Ruta | Qué hace | Necesita sesión |
+|---|---|---|---|
+| GET | `/api/competiciones` | Devuelve las competiciones del usuario, ordenadas por fecha | Sí |
+| POST | `/api/competiciones` | Crea una competición con su checklist | Sí |
+| PUT | `/api/competiciones/:id/activa` | Deja activa solo esa competición | Sí |
+| GET | `/api/competiciones/:id/checklist` | Devuelve la competición y los elementos de su checklist | Sí |
+| PUT | `/api/checklist/:id` | Marca o desmarca un elemento | Sí |
+
 **Crear un plan:** el plan nuevo copia los días y ejercicios de la plantilla, y los planes anteriores del usuario dejan de estar activos. Todo se guarda junto: si algo falla, no se guarda nada. Por ahora el objetivo y la duración se guardan, pero no cambian los ejercicios.
 
 **Modificar un ejercicio:**
@@ -183,6 +200,18 @@ Usa Node.js y Express. `servidor.js` muestra los archivos de `publico/` y envía
 - La cantidad es un número, como `10`, o un rango, como `6-8`.
 - El peso es opcional y va de 0 a 9999,9 kg.
 - Al cambiar de día, el ejercicio se pone el último. No se puede mover a un día de descanso.
+
+**Crear una competición:**
+
+- El tipo puede ser Hyrox, CrossFit o DEKA.
+- El nombre tiene entre 1 y 100 caracteres.
+- La fecha debe existir y no puede estar en el pasado.
+- La categoría puede ser Open, Pro, Dobles o Relevos.
+- El objetivo puede ser Terminar, Mejorar mi tiempo o Competir.
+- La primera competición del usuario queda activa. Las siguientes se activan a mano, y solo puede haber una activa.
+- Se crea con una checklist de 8 elementos: 3 de material, 3 de nutrición y 2 de estrategia. Todo se guarda junto: si algo falla, no se guarda nada.
+
+Cada usuario solo puede ver y cambiar sus propias competiciones y checklists.
 
 **Seguridad:**
 
@@ -231,7 +260,9 @@ Todas comparten `estilos.css`, que guarda los colores en variables y limita el a
 
 **Progreso:** el recorrido es `progreso.html` → `historial.html`. La gráfica es un dibujo SVG fijo: si la línea baja, el tiempo mejora. Los filtros todavía no la cambian y la pestaña "Detalle del WOD" aún no se puede abrir.
 
-**Competiciones:** el recorrido es `competiciones.html` → `checklist.html`. La competición se indica con `?id=`, pero por ahora se ve siempre el ejemplo de DEKA FIT. Las casillas se pueden marcar, pero no se guardan.
+**Competiciones:** `competiciones.html` muestra una tarjeta por competición. Las que no están activas tienen un botón "Activar". Si no hay ninguna, sale un aviso con un botón para añadir la primera. En `nueva-competicion.html` el calendario no deja elegir días pasados, y al guardar se vuelve a la lista.
+
+**Checklist:** se abre al pulsar una competición, que se indica con `?id=`. Si falta o no es válido, se pide elegir una competición de la lista. Cada casilla se guarda al marcarla o desmarcarla. Si el guardado falla, vuelve a como estaba.
 
 **Prueba de nivel:** cada prueba tiene minutos y segundos. Ningún campo es obligatorio, así que se puede rellenar solo una. Todavía no se guarda.
 

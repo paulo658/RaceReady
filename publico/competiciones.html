@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Competiciones - RaceReady</title>
   <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/comun.js" defer></script>
+  <script src="js/competiciones.js" defer></script>
 </head>
 <body>
   <main class="pantalla">
@@ -19,43 +21,17 @@
       <a id="pestana-anadir" href="nueva-competicion.html">Añadir</a>
     </nav>
 
-    <!-- Aviso para cuando no haya competiciones o falle algo -->
-    <p class="mensaje" id="mensaje" role="status"></p>
+    <!-- Aquí se escribirá el error si falla algo -->
+    <p class="mensaje-error" id="error-competiciones" role="alert"></p>
 
-    <!-- El botón Activar va fuera del enlace para que se pueda pulsar por separado -->
-    <section id="lista-competiciones" aria-labelledby="pestana-mis-competiciones">
-      <article class="tarjeta" id="competicion-1">
-        <a class="fila" href="checklist.html?id=1" style="color: inherit; text-decoration: none;">
-          <div>
-            <h2 class="subtitulo">DEKA FIT</h2>
-            <p class="detalle">18 abr 2027 · Activa</p>
-          </div>
-          <span class="flecha" aria-hidden="true">&rsaquo;</span>
-        </a>
-      </article>
+    <!-- Solo se ve si el usuario no tiene competiciones -->
+    <div class="oculto" id="sin-competiciones">
+      <p class="mensaje">Todavía no tienes competiciones</p>
+      <a class="boton-azul" id="boton-anadir-primera" href="nueva-competicion.html">Añadir mi primera competición</a>
+    </div>
 
-      <article class="tarjeta" id="competicion-2">
-        <a class="fila" href="checklist.html?id=2" style="color: inherit; text-decoration: none;">
-          <div>
-            <h2 class="subtitulo">Hyrox Valencia</h2>
-            <p class="detalle">12 nov 2026</p>
-          </div>
-          <span class="flecha" aria-hidden="true">&rsaquo;</span>
-        </a>
-        <button class="boton-azul" id="activar-2" type="button" aria-label="Activar Hyrox Valencia" style="width: auto; min-height: 44px; margin-top: 12px; font-size: 0.9rem;">Activar</button>
-      </article>
-
-      <article class="tarjeta" id="competicion-3">
-        <a class="fila" href="checklist.html?id=3" style="color: inherit; text-decoration: none;">
-          <div>
-            <h2 class="subtitulo">CrossFit Open</h2>
-            <p class="detalle">10 mar 2027</p>
-          </div>
-          <span class="flecha" aria-hidden="true">&rsaquo;</span>
-        </a>
-        <button class="boton-azul" id="activar-3" type="button" aria-label="Activar CrossFit Open" style="width: auto; min-height: 44px; margin-top: 12px; font-size: 0.9rem;">Activar</button>
-      </article>
-    </section>
+    <!-- competiciones.js pone aquí una tarjeta por competición -->
+    <section id="lista-competiciones" aria-labelledby="pestana-mis-competiciones"></section>
   </main>
 
   <nav class="menu-inferior" aria-label="Menú principal">

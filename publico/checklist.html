@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Checklist - RaceReady</title>
   <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/comun.js" defer></script>
+  <script src="js/checklist.js" defer></script>
 </head>
 <body>
   <main class="pantalla">
@@ -13,64 +15,32 @@
       <h1>Checklist</h1>
     </header>
 
-    <!-- Competición elegida -->
-    <p id="competicion">DEKA FIT · 18 abr 2027</p>
+    <!-- checklist.js pone aquí el nombre y la fecha de la competición -->
+    <p id="competicion"></p>
 
-    <!-- Aviso para cuando no haya elementos o falle algo -->
-    <p class="mensaje" id="mensaje" role="status"></p>
+    <!-- Aquí se escribirá el error si falla algo -->
+    <p class="mensaje-error" id="error-checklist" role="alert"></p>
 
-    <!-- Material -->
-    <section aria-labelledby="titulo-material">
-      <h2 class="subtitulo" id="titulo-material">Material</h2>
-      <div id="lista-material">
-        <label class="tarjeta fila">
-          <span>Zapatillas</span>
-          <input class="casilla" id="elemento-1" type="checkbox" checked>
-        </label>
-        <label class="tarjeta fila">
-          <span>Ropa técnica</span>
-          <input class="casilla" id="elemento-2" type="checkbox">
-        </label>
-        <label class="tarjeta fila">
-          <span>Magnesio</span>
-          <input class="casilla" id="elemento-3" type="checkbox">
-        </label>
-      </div>
-    </section>
+    <!-- Se enseña cuando llegan los datos. checklist.js rellena las tres listas -->
+    <div class="oculto" id="contenido-checklist">
+      <!-- Material -->
+      <section aria-labelledby="titulo-material">
+        <h2 class="subtitulo" id="titulo-material">Material</h2>
+        <div id="lista-material"></div>
+      </section>
 
-    <!-- Nutrición -->
-    <section aria-labelledby="titulo-nutricion">
-      <h2 class="subtitulo" id="titulo-nutricion">Nutrición</h2>
-      <div id="lista-nutricion">
-        <label class="tarjeta fila">
-          <span>Gel / barritas</span>
-          <input class="casilla" id="elemento-4" type="checkbox">
-        </label>
-        <label class="tarjeta fila">
-          <span>Hidratación</span>
-          <input class="casilla" id="elemento-5" type="checkbox">
-        </label>
-        <label class="tarjeta fila">
-          <span>Comida previa</span>
-          <input class="casilla" id="elemento-6" type="checkbox">
-        </label>
-      </div>
-    </section>
+      <!-- Nutrición -->
+      <section aria-labelledby="titulo-nutricion">
+        <h2 class="subtitulo" id="titulo-nutricion">Nutrición</h2>
+        <div id="lista-nutricion"></div>
+      </section>
 
-    <!-- Estrategia -->
-    <section aria-labelledby="titulo-estrategia">
-      <h2 class="subtitulo" id="titulo-estrategia">Estrategia</h2>
-      <div id="lista-estrategia">
-        <label class="tarjeta fila">
-          <span>Plan de carrera</span>
-          <input class="casilla" id="elemento-7" type="checkbox">
-        </label>
-        <label class="tarjeta fila">
-          <span>Ritmo</span>
-          <input class="casilla" id="elemento-8" type="checkbox">
-        </label>
-      </div>
-    </section>
+      <!-- Estrategia -->
+      <section aria-labelledby="titulo-estrategia">
+        <h2 class="subtitulo" id="titulo-estrategia">Estrategia</h2>
+        <div id="lista-estrategia"></div>
+      </section>
+    </div>
   </main>
 
   <nav class="menu-inferior" aria-label="Menú principal">
