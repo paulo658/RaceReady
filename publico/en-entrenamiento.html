@@ -5,48 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>En entrenamiento - RaceReady</title>
   <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/comun.js" defer></script>
+  <script src="js/en-entrenamiento.js" defer></script>
 </head>
 <body>
   <main class="pantalla">
     <header class="cabecera">
-      <a class="volver" id="enlace-volver" href="entrenamiento.html?dia=1" aria-label="Volver">&larr;</a>
+      <a class="volver" id="enlace-volver" href="entrenamiento.html" aria-label="Volver">&larr;</a>
       <h1>En entrenamiento</h1>
     </header>
 
-    <!-- Cronómetro: horas, minutos y segundos -->
-    <div class="cronometro">
+    <!-- Cronómetro: horas, minutos y segundos. Se ve cuando hay entrenamiento ese día -->
+    <div class="cronometro oculto" id="zona-cronometro">
       <span class="punto-rojo" id="punto-cronometro" aria-hidden="true"></span>
       <span id="cronometro" role="timer" aria-label="Tiempo de entrenamiento">00:00:00</span>
     </div>
 
-    <!-- Una tarjeta por ejercicio. Al tocar la tarjeta se marca la casilla -->
-    <section id="lista-ejercicios" aria-label="Ejercicios">
-      <label class="tarjeta fila" id="ejercicio-1" for="hecho-ejercicio-1">
-        <span>
-          <strong id="nombre-ejercicio-1">Sentadilla trasera</strong><br>
-          <span class="detalle" id="series-ejercicio-1">4 x 6-8</span>
-        </span>
-        <input class="casilla" type="checkbox" id="hecho-ejercicio-1">
-      </label>
+    <!-- en-entrenamiento.js pone aquí una tarjeta por ejercicio. Al tocarla se marca la casilla -->
+    <section id="lista-ejercicios" aria-label="Ejercicios"></section>
 
-      <label class="tarjeta fila" id="ejercicio-2" for="hecho-ejercicio-2">
-        <span>
-          <strong id="nombre-ejercicio-2">Press banca</strong><br>
-          <span class="detalle" id="series-ejercicio-2">4 x 8-10</span>
-        </span>
-        <input class="casilla" type="checkbox" id="hecho-ejercicio-2">
-      </label>
+    <!-- Aviso para cuando no hay plan, es descanso o no hay ejercicios -->
+    <p class="mensaje" id="mensaje" role="status"></p>
 
-      <label class="tarjeta fila" id="ejercicio-3" for="hecho-ejercicio-3">
-        <span>
-          <strong id="nombre-ejercicio-3">Dominadas</strong><br>
-          <span class="detalle" id="series-ejercicio-3">4 x 8-10</span>
-        </span>
-        <input class="casilla" type="checkbox" id="hecho-ejercicio-3">
-      </label>
-    </section>
+    <!-- Aquí se escribirá el error si no se puede cargar o guardar el entrenamiento -->
+    <p class="mensaje-error" id="error-en-entrenamiento" role="alert"></p>
 
-    <button class="boton-azul" id="boton-finalizar" type="button">Finalizar entrenamiento</button>
+    <a class="boton-azul oculto" id="boton-crear-plan" href="crear-plan.html">Crear plan</a>
+    <button class="boton-azul oculto" id="boton-finalizar" type="button">Finalizar entrenamiento</button>
   </main>
 
   <nav class="menu-inferior" aria-label="Menú principal">

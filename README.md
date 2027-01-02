@@ -8,19 +8,20 @@ El proyecto está en desarrollo.
 
 **Hecho:**
 
-- Diseño de las pantallas, con datos de ejemplo en varias de ellas.
+- Diseño de las pantallas.
 - Hoja de estilos común.
 - Base de datos con datos iniciales.
 - API de usuarios: registro, inicio y cierre de sesión, perfil, borrado de cuenta y avisos.
 - API del plan: lista de ejercicios, plan activo, crear un plan y modificar un ejercicio.
 - API de competiciones: lista, crear, activar una y checklist.
-- JavaScript de las páginas de inicio de sesión, registro, perfil, notificaciones, plan semanal, crear plan, entrenamiento, modificar entrenamiento, competiciones, nueva competición y checklist, que ya usan la API.
+- API de entrenamientos: guardar un entrenamiento hecho, historial y resumen para la página de inicio.
+- JavaScript de todas las páginas que usan la API, incluidas las de inicio, en entrenamiento e historial.
 - Pruebas automáticas del servidor y del JavaScript del navegador, con datos simulados.
 
 **Pendiente:**
 
-- El JavaScript de las demás pantallas (inicio, en entrenamiento, progreso, historial y prueba de nivel): no guardan nada, el cronómetro no avanza y los datos que se ven son fijos.
-- Las rutas de la API para el historial de entrenamientos y las marcas.
+- El JavaScript de las pantallas de progreso y prueba de nivel: no guardan nada y la gráfica es un ejemplo fijo.
+- Las rutas de la API para las marcas.
 - El envío de avisos: por ahora solo se guarda qué avisos quiere el usuario.
 - La recuperación de contraseña: la página avisa de que estará disponible más adelante.
 - Las imágenes `logo.svg`, `fondo-inicio.jpg` y `fondo-login.jpg`, que se usan en las páginas pero no están en `publico/img/`.
@@ -48,11 +49,13 @@ El proyecto está en desarrollo.
 | `servidor/rutas/usuarios.js` | Rutas de registro, acceso, perfil y avisos |
 | `servidor/rutas/plan.js` | Rutas de los ejercicios y del plan de entrenamiento |
 | `servidor/rutas/competiciones.js` | Rutas de las competiciones y de su checklist |
+| `servidor/rutas/entrenamientos.js` | Rutas de los entrenamientos hechos y del resumen de inicio |
 | `sql/raceready.sql` | Crea la base de datos y añade los datos iniciales |
 | `pruebas/prueba_servidor.js` | Prueba el servidor sin tocar la base de datos real |
 | `pruebas/prueba_publico_js.js` | Prueba archivos de `publico/js/` con una página y un servidor falsos |
 | `pruebas/prueba_plan.js` | Prueba el servidor, las rutas del plan y las 4 páginas del plan y el entrenamiento |
 | `pruebas/prueba_competiciones.js` | Prueba el servidor, las rutas de competiciones y sus 3 páginas |
+| `pruebas/prueba_entrenamientos.js` | Prueba el servidor, las rutas de entrenamientos y las páginas de inicio, en entrenamiento e historial |
 
 ### Páginas
 
@@ -62,14 +65,14 @@ El proyecto está en desarrollo.
 | `publico/login.html` | Formulario para iniciar sesión |
 | `publico/registro.html` | Formulario para crear una cuenta |
 | `publico/recuperar.html` | Aviso de que la función aún no está disponible |
-| `publico/dashboard.html` | Inicio: competición activa, cuenta atrás, próximo entrenamiento y progreso |
+| `publico/dashboard.html` | Inicio: competición activa, cuenta atrás, próximo entrenamiento, nivel y progreso |
 | `publico/plan.html` | Plan semanal, con una tarjeta por día |
 | `publico/crear-plan.html` | Formulario para crear un plan: nombre, objetivo y duración |
 | `publico/entrenamiento.html` | Entrenamiento de un día: tipo, duración y ejercicios con series y peso |
 | `publico/modificar-entrenamiento.html` | Formulario con ejercicio, series, cantidad, peso y día |
 | `publico/en-entrenamiento.html` | Cronómetro y casillas para marcar los ejercicios hechos |
-| `publico/progreso.html` | Gráfica de tiempos, con filtros por ejercicio y periodo |
-| `publico/historial.html` | Lista de entrenamientos hechos y detalle de un WOD |
+| `publico/progreso.html` | Gráfica de tiempos de ejemplo, con filtros por ejercicio y periodo |
+| `publico/historial.html` | Lista de entrenamientos hechos y detalle de cada uno |
 | `publico/competiciones.html` | Lista de competiciones, con la activa señalada |
 | `publico/nueva-competicion.html` | Formulario para añadir una competición |
 | `publico/checklist.html` | Lista de preparación de una competición: material, nutrición y estrategia |
@@ -86,12 +89,15 @@ El proyecto está en desarrollo.
 | `publico/js/comun.js` | Funciones compartidas: peticiones a la API, fechas y mensajes de error |
 | `publico/js/login.js` | Inicia sesión |
 | `publico/js/registro.js` | Crea la cuenta y comprueba que las dos contraseñas coincidan |
+| `publico/js/dashboard.js` | Rellena las tarjetas de inicio con el resumen del usuario |
 | `publico/js/perfil.js` | Muestra y cambia el perfil, cierra la sesión y borra la cuenta |
 | `publico/js/notificaciones.js` | Carga y guarda los avisos elegidos |
 | `publico/js/plan.js` | Muestra los 7 días del plan activo |
 | `publico/js/crear-plan.js` | Envía el formulario para crear un plan |
 | `publico/js/entrenamiento.js` | Muestra la sesión de un día y sus ejercicios |
 | `publico/js/modificar-entrenamiento.js` | Carga un ejercicio del plan y guarda sus cambios |
+| `publico/js/en-entrenamiento.js` | Mueve el cronómetro, muestra los ejercicios del día y guarda el entrenamiento |
+| `publico/js/historial.js` | Muestra los entrenamientos hechos y el detalle del elegido |
 | `publico/js/competiciones.js` | Muestra las competiciones y permite activar una |
 | `publico/js/nueva-competicion.js` | Envía el formulario para añadir una competición |
 | `publico/js/checklist.js` | Muestra la checklist de una competición y guarda las casillas |
@@ -129,19 +135,20 @@ Abre `http://127.0.0.1:3000` en el navegador, o cambia el 3000 por tu puerto. So
 
 ### Ver solo las pantallas
 
-Para ver el diseño no hace falta instalar nada: abre `publico/index.html` o `publico/dashboard.html` en el navegador. Sin el servidor no funcionan las páginas que usan la API: inicio de sesión, registro, perfil, notificaciones, plan, crear plan, entrenamiento, modificar entrenamiento, competiciones, nueva competición y checklist.
+Para ver parte del diseño no hace falta instalar nada: abre `publico/index.html` o `publico/progreso.html` en el navegador. Sin el servidor solo se ven completas la portada, recuperar contraseña, progreso y prueba de nivel. Las demás páginas usan la API.
 
 ### Pasar las pruebas
 
-Pruebas del servidor, del plan y de las competiciones, después de `npm install`:
+Pruebas del servidor, del plan, de las competiciones y de los entrenamientos, después de `npm install`:
 
 ```bash
 node pruebas/prueba_servidor.js
 node pruebas/prueba_plan.js
 node pruebas/prueba_competiciones.js
+node pruebas/prueba_entrenamientos.js
 ```
 
-Cada caso muestra `BIEN` o `FALLO`.
+Cada caso muestra `BIEN` o `FALLO`. En la de entrenamientos, `NO TERMINADO` indica que un grupo de pruebas no se ha podido completar, y al final sale el número de fallos.
 
 Prueba del JavaScript del navegador, que no necesita instalar dependencias:
 
@@ -151,13 +158,13 @@ node pruebas/prueba_publico_js.js
 
 Cada caso muestra `BIEN` o `MAL`, y al final sale el total. Las líneas `SOLO VER` enseñan un resultado sin comprobarlo.
 
-Ninguna de las cuatro necesita MySQL ni el archivo `.env`.
+Ninguna de las cinco necesita MySQL ni el archivo `.env`.
 
 ## Cómo funciona por dentro
 
 ### Servidor
 
-Usa Node.js y Express. `servidor.js` muestra los archivos de `publico/` y envía las peticiones que empiezan por `/api` a `rutas/usuarios.js`, `rutas/plan.js` y `rutas/competiciones.js`. Si la ruta no existe, responde con un error 404. Las respuestas de la API son JSON.
+Usa Node.js y Express. `servidor.js` muestra los archivos de `publico/` y envía las peticiones que empiezan por `/api` a los cuatro archivos de `servidor/rutas/`. Si la ruta no existe, responde con un error 404. Las respuestas de la API son JSON.
 
 **Usuarios:**
 
@@ -191,6 +198,14 @@ Usa Node.js y Express. `servidor.js` muestra los archivos de `publico/` y envía
 | GET | `/api/competiciones/:id/checklist` | Devuelve la competición y los elementos de su checklist | Sí |
 | PUT | `/api/checklist/:id` | Marca o desmarca un elemento | Sí |
 
+**Entrenamientos:**
+
+| Método | Ruta | Qué hace | Necesita sesión |
+|---|---|---|---|
+| POST | `/api/entrenamientos` | Guarda un entrenamiento hecho | Sí |
+| GET | `/api/entrenamientos` | Devuelve los entrenamientos del usuario, primero los más nuevos | Sí |
+| GET | `/api/resumen` | Devuelve los datos de la página de inicio | Sí |
+
 **Crear un plan:** el plan nuevo copia los días y ejercicios de la plantilla, y los planes anteriores del usuario dejan de estar activos. Todo se guarda junto: si algo falla, no se guarda nada. Por ahora el objetivo y la duración se guardan, pero no cambian los ejercicios.
 
 **Modificar un ejercicio:**
@@ -212,6 +227,18 @@ Usa Node.js y Express. `servidor.js` muestra los archivos de `publico/` y envía
 - Se crea con una checklist de 8 elementos: 3 de material, 3 de nutrición y 2 de estrategia. Todo se guarda junto: si algo falla, no se guarda nada.
 
 Cada usuario solo puede ver y cambiar sus propias competiciones y checklists.
+
+**Guardar un entrenamiento:**
+
+- La sesión tiene que ser de un plan del usuario.
+- La duración va de 1 segundo a 6 horas.
+- El tipo de sesión se copia en el historial, para no perderlo si se borra el plan.
+
+**Resumen de inicio:**
+
+- Incluye el nombre, el nivel, la competición activa y los días que faltan.
+- El próximo entrenamiento es el más cercano desde hoy, sin contar los días de descanso. Si ya no quedan esta semana, sigue por la siguiente.
+- El porcentaje compara los días entrenados esta semana, de lunes a domingo, con los días de entrenamiento del plan activo. No pasa de 100, y sin plan es 0.
 
 **Seguridad:**
 
@@ -252,13 +279,19 @@ Todas comparten `estilos.css`, que guarda los colores en variables y limita el a
 
 **Acceso:** la portada lleva a `login.html`, y desde ahí se llega a `registro.html` y `recuperar.html`. Al iniciar sesión o crear una cuenta se pasa a `dashboard.html`. La contraseña del registro debe tener entre 8 y 72 caracteres, y las dos tienen que ser iguales.
 
+**Inicio:** `dashboard.html` muestra el resumen del usuario. Si no hay competición activa, su tarjeta lleva a `nueva-competicion.html` y se oculta la cuenta atrás. Si no hay próximo entrenamiento, su tarjeta lleva a `crear-plan.html`.
+
 **Plan:** `plan.html` muestra los 7 días del plan activo. Cada día lleva a su entrenamiento, menos los de descanso. Si no hay plan, sale un aviso. En `crear-plan.html` se elige el nombre, el objetivo (preparar una competición, mejorar fuerza o mejorar resistencia) y la duración (4, 8 o 12 semanas). Al guardar se vuelve a `plan.html`.
 
-**Entrenamiento:** el recorrido es `dashboard.html` o `plan.html` → `entrenamiento.html` → `en-entrenamiento.html`. El día se indica con `?dia=`, de 1 (lunes) a 7 (domingo). En `entrenamiento.html`, si falta o no es válido, se usa el día de hoy. Los días de descanso no tienen botón para iniciar. `en-entrenamiento.html` todavía muestra siempre el ejemplo del lunes.
+**Entrenamiento:** el recorrido es `dashboard.html` o `plan.html` → `entrenamiento.html` → `en-entrenamiento.html` → `historial.html`. El día se indica con `?dia=`, de 1 (lunes) a 7 (domingo). Si falta o no es válido, se usa el día de hoy. Los días de descanso no se pueden iniciar.
+
+**En entrenamiento:** el cronómetro empieza al abrir la página. La hora de inicio se guarda en `sessionStorage`, así que sigue contando al recargar. Si pasaron más de 6 horas, empieza de nuevo. Las casillas de los ejercicios son solo una ayuda: no se guardan. Al finalizar se pide confirmación, se guarda el entrenamiento y se pasa al historial.
 
 **Modificar entrenamiento:** se abre desde el enlace "Modificar" de cada ejercicio, que se indica con `?id=`. El formulario aparece con los datos actuales y la lista de ejercicios agrupada por categoría. Al guardar se vuelve al día en el que queda el ejercicio.
 
-**Progreso:** el recorrido es `progreso.html` → `historial.html`. La gráfica es un dibujo SVG fijo: si la línea baja, el tiempo mejora. Los filtros todavía no la cambian y la pestaña "Detalle del WOD" aún no se puede abrir.
+**Historial:** tiene dos pestañas, la lista y el detalle. Al pulsar un entrenamiento se abre su detalle, con la fecha, el tipo, la hora y la duración. Si no hay ninguno, sale un aviso con un botón para empezar.
+
+**Progreso:** la gráfica es un dibujo SVG fijo de ejemplo: si la línea baja, el tiempo mejora. Los filtros todavía no la cambian. Tiene un botón para ver el historial.
 
 **Competiciones:** `competiciones.html` muestra una tarjeta por competición. Las que no están activas tienen un botón "Activar". Si no hay ninguna, sale un aviso con un botón para añadir la primera. En `nueva-competicion.html` el calendario no deja elegir días pasados, y al guardar se vuelve a la lista.
 

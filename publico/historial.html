@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Historial - RaceReady</title>
   <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/comun.js" defer></script>
+  <script src="js/historial.js" defer></script>
 </head>
 <body>
   <main class="pantalla">
@@ -19,33 +21,28 @@
       <button id="pestana-detalle" type="button">Detalle del WOD</button>
     </div>
 
-    <!-- Aviso para cuando no haya entrenamientos o falle algo -->
+    <!-- Aviso para cuando no haya entrenamientos -->
     <p class="mensaje" id="mensaje" role="status"></p>
 
-    <!-- Pestaña Historial -->
-    <section id="lista-historial" aria-labelledby="pestana-historial">
-      <article class="tarjeta">
-        <h2 class="subtitulo">28 sep 2026</h2>
-        <p>Fuerza + Metcon · Completado</p>
-      </article>
-      <article class="tarjeta">
-        <h2 class="subtitulo">26 sep 2026</h2>
-        <p>Carrera · Completado</p>
-      </article>
-      <article class="tarjeta">
-        <h2 class="subtitulo">24 sep 2026</h2>
-        <p>Metcon · Completado</p>
-      </article>
-    </section>
+    <!-- Aquí se escribirá el error si no se puede cargar el historial -->
+    <p class="mensaje-error" id="error-historial" role="alert"></p>
+
+    <!-- Pestaña Historial: historial.js pone aquí una tarjeta por entrenamiento -->
+    <section id="lista-historial" aria-labelledby="pestana-historial"></section>
 
     <!-- Pestaña Detalle del WOD: empieza oculta -->
     <section class="oculto" id="detalle-wod" aria-labelledby="pestana-detalle">
-      <article class="tarjeta">
-        <h2 class="subtitulo" id="detalle-fecha">28 sep 2026</h2>
-        <p id="detalle-tipo">Fuerza + Metcon</p>
-        <p class="detalle">Tiempo: <span id="detalle-tiempo">45:30</span></p>
+      <p class="mensaje" id="sin-elegir">Pulsa un entrenamiento del historial para ver sus datos</p>
+      <article class="tarjeta oculto" id="tarjeta-detalle">
+        <h2 class="subtitulo" id="detalle-fecha"></h2>
+        <p id="detalle-tipo"></p>
+        <p class="detalle">Hora: <span id="detalle-hora"></span></p>
+        <p class="detalle">Tiempo: <span id="detalle-tiempo"></span></p>
       </article>
     </section>
+
+    <!-- Solo se ve si todavía no hay entrenamientos -->
+    <a class="boton-azul oculto" id="boton-empezar" href="entrenamiento.html">Empezar a entrenar</a>
   </main>
 
   <nav class="menu-inferior" aria-label="Menú principal">

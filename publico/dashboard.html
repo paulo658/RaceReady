@@ -5,47 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inicio - RaceReady</title>
   <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/comun.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
 </head>
 <body>
   <main class="pantalla">
     <!-- Es la pantalla principal: no lleva flecha de volver -->
     <header class="cabecera">
-      <h1>Hola, <span id="nombre-usuario">Pau</span></h1>
+      <h1 id="saludo">Hola</h1>
     </header>
 
-    <!-- Competición activa -->
-    <a class="tarjeta fila" id="tarjeta-competicion" href="competiciones.html">
-      <div>
-        <h2 class="subtitulo">Competición activa</h2>
-        <p id="competicion-nombre">DEKA FIT</p>
-        <p class="detalle" id="competicion-fecha">18 abr 2027</p>
-      </div>
-      <span class="flecha" aria-hidden="true">&rsaquo;</span>
-    </a>
+    <!-- Aquí se escribirá el error si no se puede cargar el resumen -->
+    <p class="mensaje-error" id="error-dashboard" role="alert"></p>
 
-    <!-- Cuenta atrás -->
-    <section class="tarjeta" id="tarjeta-cuenta-atras">
-      <h2 class="subtitulo">Cuenta atrás</h2>
-      <p class="numero-grande"><span id="dias-restantes">192</span> días</p>
-    </section>
+    <!-- Las tarjetas se ven cuando dashboard.js las ha rellenado -->
+    <div class="oculto" id="tarjetas">
+      <!-- Competición activa -->
+      <a class="tarjeta fila" id="tarjeta-competicion" href="competiciones.html">
+        <div>
+          <h2 class="subtitulo">Competición activa</h2>
+          <p id="competicion-nombre"></p>
+          <p class="detalle" id="competicion-fecha"></p>
+        </div>
+        <span class="flecha" aria-hidden="true">&rsaquo;</span>
+      </a>
 
-    <!-- Próximo entrenamiento -->
-    <a class="tarjeta fila" id="tarjeta-proximo" href="entrenamiento.html">
-      <div>
-        <h2 class="subtitulo">Próximo entrenamiento</h2>
-        <p id="proximo-entrenamiento">Lunes · Fuerza + Metcon</p>
-      </div>
-      <span class="flecha" aria-hidden="true">&rsaquo;</span>
-    </a>
+      <!-- Cuenta atrás. Se oculta si no hay competición -->
+      <section class="tarjeta" id="tarjeta-cuenta-atras">
+        <h2 class="subtitulo">Cuenta atrás</h2>
+        <p class="numero-grande" id="dias-restantes"></p>
+      </section>
 
-    <!-- Progreso -->
-    <a class="tarjeta fila" id="tarjeta-progreso" href="progreso.html">
-      <div>
-        <h2 class="subtitulo">Tu progreso</h2>
-        <p>Nivel actual: <span id="nivel-actual">Intermedio</span></p>
-      </div>
-      <span class="circulo" id="porcentaje-progreso">68%</span>
-    </a>
+      <!-- Próximo entrenamiento -->
+      <a class="tarjeta fila" id="tarjeta-proximo" href="entrenamiento.html">
+        <div>
+          <h2 class="subtitulo">Próximo entrenamiento</h2>
+          <p id="proximo-entrenamiento"></p>
+          <p class="detalle" id="proximo-detalle"></p>
+        </div>
+        <span class="flecha" aria-hidden="true">&rsaquo;</span>
+      </a>
+
+      <!-- Progreso -->
+      <a class="tarjeta fila" id="tarjeta-progreso" href="progreso.html">
+        <div>
+          <h2 class="subtitulo">Tu progreso</h2>
+          <p>Nivel actual: <span id="nivel-actual"></span></p>
+        </div>
+        <span class="circulo" id="porcentaje-progreso"></span>
+      </a>
+    </div>
   </main>
 
   <nav class="menu-inferior" aria-label="Menú principal">

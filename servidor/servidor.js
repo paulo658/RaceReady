@@ -5,6 +5,7 @@ const session = require('express-session');
 const rutasUsuarios = require('./rutas/usuarios');
 const rutasPlan = require('./rutas/plan');
 const rutasCompeticiones = require('./rutas/competiciones');
+const rutasEntrenamientos = require('./rutas/entrenamientos');
 
 // ---------- VARIABLES ----------
 
@@ -36,6 +37,7 @@ function ponerRutas() {
   app.use('/api', rutasUsuarios);
   app.use('/api', rutasPlan);
   app.use('/api', rutasCompeticiones);
+  app.use('/api', rutasEntrenamientos);
   app.use('/api', rutaNoEncontrada);
   app.use(gestionarError); // siempre el último
 }
