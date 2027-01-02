@@ -12,12 +12,14 @@ El proyecto está en desarrollo.
 - Hoja de estilos común.
 - Base de datos con datos iniciales.
 - Servidor con la API de usuarios: registro, inicio y cierre de sesión, perfil, borrado de cuenta y avisos.
-- Prueba automática del servidor con una base de datos simulada.
+- JavaScript de las páginas de inicio de sesión, registro, perfil y notificaciones, que ya usan la API.
+- Pruebas automáticas del servidor y del JavaScript del navegador, con datos simulados.
 
 **Pendiente:**
 
-- El JavaScript del navegador: las pantallas todavía no usan la API. Los formularios no guardan nada, el cronómetro no avanza y los datos que se ven son fijos.
+- El JavaScript de las demás pantallas: sus formularios no guardan nada, el cronómetro no avanza y los datos que se ven son fijos.
 - Las rutas de la API para planes, entrenamientos, marcas y competiciones.
+- El envío de avisos: por ahora solo se guarda qué avisos quiere el usuario.
 - La recuperación de contraseña: la página avisa de que estará disponible más adelante.
 - Las imágenes `logo.svg`, `fondo-inicio.jpg` y `fondo-login.jpg`, que se usan en las páginas pero no están en `publico/img/`.
 
@@ -44,6 +46,7 @@ El proyecto está en desarrollo.
 | `servidor/rutas/usuarios.js` | Rutas de registro, acceso, perfil y avisos |
 | `sql/raceready.sql` | Crea la base de datos y añade los datos iniciales |
 | `pruebas/prueba_servidor.js` | Prueba el servidor sin tocar la base de datos real |
+| `pruebas/prueba_publico_js.js` | Prueba los archivos de `publico/js/` con una página y un servidor falsos |
 
 ### Páginas
 
@@ -69,6 +72,16 @@ El proyecto está en desarrollo.
 | `publico/notificaciones.html` | Interruptores para elegir los avisos |
 | `publico/css/estilos.css` | Colores, botones, formularios, menú y demás estilos |
 | `publico/img/` | Carpeta para las imágenes, ahora vacía |
+
+### JavaScript del navegador
+
+| Archivo | Qué hace |
+|---|---|
+| `publico/js/comun.js` | Funciones compartidas: peticiones a la API, fechas y mensajes de error |
+| `publico/js/login.js` | Inicia sesión |
+| `publico/js/registro.js` | Crea la cuenta y comprueba que las dos contraseñas coincidan |
+| `publico/js/perfil.js` | Muestra y cambia el perfil, cierra la sesión y borra la cuenta |
+| `publico/js/notificaciones.js` | Carga y guarda los avisos elegidos |
 
 ## Cómo se ejecuta
 
@@ -103,17 +116,27 @@ Abre `http://127.0.0.1:3000` en el navegador, o cambia el 3000 por tu puerto. So
 
 ### Ver solo las pantallas
 
-Para ver el diseño no hace falta instalar nada: abre `publico/index.html` o `publico/dashboard.html` en el navegador.
+Para ver el diseño no hace falta instalar nada: abre `publico/index.html` o `publico/dashboard.html` en el navegador. Sin el servidor no funcionan el inicio de sesión, el registro, el perfil ni las notificaciones.
 
-### Pasar la prueba
+### Pasar las pruebas
 
-Después de `npm install`:
+Prueba del servidor, después de `npm install`:
 
 ```bash
 node pruebas/prueba_servidor.js
 ```
 
-Cada caso muestra `BIEN` o `FALLO`. No necesita MySQL ni el archivo `.env`.
+Cada caso muestra `BIEN` o `FALLO`.
+
+Prueba del JavaScript del navegador, que no necesita instalar dependencias:
+
+```bash
+node pruebas/prueba_publico_js.js
+```
+
+Cada caso muestra `BIEN` o `MAL`, y al final sale el total. Las líneas `SOLO VER` enseñan un resultado sin comprobarlo.
+
+Ninguna de las dos necesita MySQL ni el archivo `.env`.
 
 ## Cómo funciona por dentro
 
@@ -151,11 +174,25 @@ Las sesiones se guardan en la memoria del servidor, así que se pierden al reini
 - `bcryptjs`: hash de las contraseñas.
 - `express-rate-limit`: límite de intentos de acceso.
 
+### JavaScript del navegador
+
+No usa librerías. Las páginas de inicio de sesión, registro, perfil y notificaciones cargan primero `comun.js` y después su propio archivo.
+
+La función principal de `comun.js` es `pedir()`, que envía las peticiones a la API y devuelve la respuesta:
+
+- Si algo falla, el mensaje de error se muestra en la página.
+- Si no hay conexión con el servidor, también se avisa.
+- Si la respuesta es un 401, lleva a `login.html`, salvo en las páginas de inicio de sesión y registro.
+
+`comun.js` también tiene `fechaBonita()`, que pasa `2027-04-18` a `18 abr 2027`, y `diaHoy()`, que devuelve el día de 1 (lunes) a 7 (domingo).
+
+Los botones se bloquean mientras se envían los datos, para no mandarlos dos veces.
+
 ### Páginas
 
-Son HTML y CSS, sin librerías. Todas comparten `estilos.css`, que guarda los colores en variables y limita el ancho a 430px. Las pantallas principales tienen un menú fijo abajo con Inicio, Plan, Entreno, Progreso y Más.
+Todas comparten `estilos.css`, que guarda los colores en variables y limita el ancho a 430px. Las pantallas principales tienen un menú fijo abajo con Inicio, Plan, Entreno, Progreso y Más.
 
-**Acceso:** la portada lleva a `login.html`, y desde ahí se llega a `registro.html` y `recuperar.html`. Los formularios usan las comprobaciones del navegador. Todavía no se comprueba que las dos contraseñas del registro coincidan.
+**Acceso:** la portada lleva a `login.html`, y desde ahí se llega a `registro.html` y `recuperar.html`. Al iniciar sesión o crear una cuenta se pasa a `dashboard.html`. La contraseña del registro debe tener entre 8 y 72 caracteres, y las dos tienen que ser iguales.
 
 **Entrenamiento:** el recorrido es `dashboard.html` o `plan.html` → `entrenamiento.html` → `en-entrenamiento.html`. El día se indica con `?dia=`, de 1 (lunes) a 7 (domingo), pero por ahora se ve siempre el ejemplo del lunes. En `modificar-entrenamiento.html`, la lista de ejercicios aún está vacía.
 
@@ -165,7 +202,9 @@ Son HTML y CSS, sin librerías. Todas comparten `estilos.css`, que guarda los co
 
 **Prueba de nivel:** cada prueba tiene minutos y segundos. Ningún campo es obligatorio, así que se puede rellenar solo una.
 
-**Perfil:** enlaza con el historial, crear plan, competiciones, prueba de nivel y notificaciones. La zona para borrar la cuenta está oculta y se abre al pulsar su enlace.
+**Perfil:** carga los datos del usuario y permite cambiar el nombre y el nivel (Principiante, Intermedio o Avanzado). Enlaza con el historial, crear plan, competiciones, prueba de nivel y notificaciones. La zona para borrar la cuenta está oculta, se abre al pulsar su enlace y pide la contraseña. Al cerrar sesión o borrar la cuenta se vuelve a `login.html`.
+
+**Notificaciones:** hay 5 avisos: recordatorio de entrenamiento, plan nuevo, cambios del plan, competición próxima y récord personal. Se guardan al cambiar un interruptor o al pulsar el botón. Si el guardado falla, los interruptores vuelven a como estaban.
 
 ### Base de datos
 
