@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Entrenamiento del día - RaceReady</title>
   <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/comun.js" defer></script>
+  <script src="js/entrenamiento.js" defer></script>
 </head>
 <body>
   <main class="pantalla">
@@ -14,8 +16,8 @@
     </header>
 
     <!-- Días de la semana. El número de ?dia= va de 1 (lunes) a 7 (domingo) -->
-    <nav class="pestanas" id="lista-dias" aria-label="Días de la semana">
-      <a class="actual" id="dia-1" href="entrenamiento.html?dia=1" aria-label="Lunes" aria-current="page">L</a>
+    <nav class="pestanas oculto" id="lista-dias" aria-label="Días de la semana">
+      <a id="dia-1" href="entrenamiento.html?dia=1" aria-label="Lunes">L</a>
       <a id="dia-2" href="entrenamiento.html?dia=2" aria-label="Martes">M</a>
       <a id="dia-3" href="entrenamiento.html?dia=3" aria-label="Miércoles">X</a>
       <a id="dia-4" href="entrenamiento.html?dia=4" aria-label="Jueves">J</a>
@@ -24,43 +26,23 @@
       <a id="dia-7" href="entrenamiento.html?dia=7" aria-label="Domingo">D</a>
     </nav>
 
-    <!-- Resumen de la sesión -->
-    <section class="tarjeta" id="tarjeta-sesion">
-      <h2 class="subtitulo" id="sesion-tipo">Fuerza + Metcon</h2>
-      <p><span id="sesion-dia">Lunes</span> · <span id="sesion-minutos">60</span> min</p>
+    <!-- Resumen de la sesión. Lo rellena entrenamiento.js -->
+    <section class="tarjeta oculto" id="tarjeta-sesion">
+      <h2 class="subtitulo" id="sesion-tipo"></h2>
+      <p id="sesion-detalle"></p>
     </section>
 
-    <!-- Una tarjeta por ejercicio -->
-    <section id="lista-ejercicios">
-      <article class="tarjeta fila" id="ejercicio-1">
-        <div>
-          <h2 class="subtitulo" id="nombre-ejercicio-1">Sentadilla trasera</h2>
-          <p id="series-ejercicio-1">4 x 6-8</p>
-          <p class="detalle" id="peso-ejercicio-1">80 kg</p>
-        </div>
-        <a class="enlace enlace-pequeno" id="modificar-ejercicio-1" href="modificar-entrenamiento.html?dia=1&amp;id=1" aria-label="Modificar Sentadilla trasera">Modificar</a>
-      </article>
+    <!-- entrenamiento.js pone aquí una tarjeta por ejercicio -->
+    <section id="lista-ejercicios"></section>
 
-      <article class="tarjeta fila" id="ejercicio-2">
-        <div>
-          <h2 class="subtitulo" id="nombre-ejercicio-2">Press banca</h2>
-          <p id="series-ejercicio-2">4 x 8-10</p>
-          <p class="detalle" id="peso-ejercicio-2">60 kg</p>
-        </div>
-        <a class="enlace enlace-pequeno" id="modificar-ejercicio-2" href="modificar-entrenamiento.html?dia=1&amp;id=2" aria-label="Modificar Press banca">Modificar</a>
-      </article>
+    <!-- Solo se ve si el usuario no tiene plan -->
+    <p class="mensaje oculto" id="sin-plan">Todavía no tienes plan</p>
 
-      <article class="tarjeta fila" id="ejercicio-3">
-        <div>
-          <h2 class="subtitulo" id="nombre-ejercicio-3">Dominadas</h2>
-          <p id="series-ejercicio-3">4 x 8-10</p>
-          <p class="detalle" id="peso-ejercicio-3">Sin peso</p>
-        </div>
-        <a class="enlace enlace-pequeno" id="modificar-ejercicio-3" href="modificar-entrenamiento.html?dia=1&amp;id=3" aria-label="Modificar Dominadas">Modificar</a>
-      </article>
-    </section>
+    <!-- Aquí se escribirá el error si no se puede cargar el entrenamiento -->
+    <p id="error-entrenamiento" class="mensaje-error" role="alert"></p>
 
-    <a class="boton-azul" id="boton-iniciar" href="en-entrenamiento.html?dia=1">Iniciar entrenamiento</a>
+    <a class="boton-azul oculto" id="boton-crear-plan" href="crear-plan.html">Crear plan</a>
+    <a class="boton-azul oculto" id="boton-iniciar" href="en-entrenamiento.html">Iniciar entrenamiento</a>
   </main>
 
   <nav class="menu-inferior" aria-label="Menú principal">

@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Plan semanal - RaceReady</title>
   <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/comun.js" defer></script>
+  <script src="js/plan.js" defer></script>
 </head>
 <body>
   <main class="pantalla">
@@ -13,64 +15,14 @@
       <h1>Plan semanal</h1>
     </header>
 
-    <!-- Una tarjeta por día. El número de ?dia= va de 1 (lunes) a 7 (domingo) -->
-    <section id="lista-dias">
-      <a class="tarjeta fila" id="dia-1" href="entrenamiento.html?dia=1">
-        <div>
-          <h2 class="subtitulo">Lunes</h2>
-          <p id="tipo-dia-1">Fuerza + Metcon</p>
-        </div>
-        <span class="flecha" aria-hidden="true">&rsaquo;</span>
-      </a>
+    <!-- plan.js pone aquí una tarjeta por día -->
+    <section id="lista-dias"></section>
 
-      <a class="tarjeta fila" id="dia-2" href="entrenamiento.html?dia=2">
-        <div>
-          <h2 class="subtitulo">Martes</h2>
-          <p id="tipo-dia-2">Movilidad + Cardio</p>
-        </div>
-        <span class="flecha" aria-hidden="true">&rsaquo;</span>
-      </a>
+    <!-- Solo se ve si el usuario no tiene plan -->
+    <p class="mensaje oculto" id="sin-plan">Todavía no tienes plan</p>
 
-      <a class="tarjeta fila" id="dia-3" href="entrenamiento.html?dia=3">
-        <div>
-          <h2 class="subtitulo">Miércoles</h2>
-          <p id="tipo-dia-3">Fuerza</p>
-        </div>
-        <span class="flecha" aria-hidden="true">&rsaquo;</span>
-      </a>
-
-      <a class="tarjeta fila" id="dia-4" href="entrenamiento.html?dia=4">
-        <div>
-          <h2 class="subtitulo">Jueves</h2>
-          <p id="tipo-dia-4">Metcon</p>
-        </div>
-        <span class="flecha" aria-hidden="true">&rsaquo;</span>
-      </a>
-
-      <!-- El día de descanso no es un enlace -->
-      <div class="tarjeta fila" id="dia-5">
-        <div>
-          <h2 class="subtitulo">Viernes</h2>
-          <p class="detalle" id="tipo-dia-5">Descanso</p>
-        </div>
-      </div>
-
-      <a class="tarjeta fila" id="dia-6" href="entrenamiento.html?dia=6">
-        <div>
-          <h2 class="subtitulo">Sábado</h2>
-          <p id="tipo-dia-6">Cardio</p>
-        </div>
-        <span class="flecha" aria-hidden="true">&rsaquo;</span>
-      </a>
-
-      <a class="tarjeta fila" id="dia-7" href="entrenamiento.html?dia=7">
-        <div>
-          <h2 class="subtitulo">Domingo</h2>
-          <p id="tipo-dia-7">Movilidad</p>
-        </div>
-        <span class="flecha" aria-hidden="true">&rsaquo;</span>
-      </a>
-    </section>
+    <!-- Aquí se escribirá el error si no se puede cargar el plan -->
+    <p id="error-plan" class="mensaje-error" role="alert"></p>
 
     <a class="boton-azul" id="boton-crear-plan" href="crear-plan.html">Crear plan</a>
   </main>

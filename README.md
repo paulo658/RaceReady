@@ -11,14 +11,15 @@ El proyecto está en desarrollo.
 - Diseño de las pantallas, con datos de ejemplo en varias de ellas.
 - Hoja de estilos común.
 - Base de datos con datos iniciales.
-- Servidor con la API de usuarios: registro, inicio y cierre de sesión, perfil, borrado de cuenta y avisos.
-- JavaScript de las páginas de inicio de sesión, registro, perfil y notificaciones, que ya usan la API.
+- API de usuarios: registro, inicio y cierre de sesión, perfil, borrado de cuenta y avisos.
+- API del plan: lista de ejercicios, plan activo, crear un plan y modificar un ejercicio.
+- JavaScript de las páginas de inicio de sesión, registro, perfil, notificaciones, plan semanal, crear plan, entrenamiento y modificar entrenamiento, que ya usan la API.
 - Pruebas automáticas del servidor y del JavaScript del navegador, con datos simulados.
 
 **Pendiente:**
 
 - El JavaScript de las demás pantallas: sus formularios no guardan nada, el cronómetro no avanza y los datos que se ven son fijos.
-- Las rutas de la API para planes, entrenamientos, marcas y competiciones.
+- Las rutas de la API para el historial de entrenamientos, las marcas y las competiciones.
 - El envío de avisos: por ahora solo se guarda qué avisos quiere el usuario.
 - La recuperación de contraseña: la página avisa de que estará disponible más adelante.
 - Las imágenes `logo.svg`, `fondo-inicio.jpg` y `fondo-login.jpg`, que se usan en las páginas pero no están en `publico/img/`.
@@ -44,9 +45,11 @@ El proyecto está en desarrollo.
 | `servidor/conexion.js` | Crea la conexión con MySQL |
 | `servidor/sesion.js` | Comprueba que el usuario ha iniciado sesión |
 | `servidor/rutas/usuarios.js` | Rutas de registro, acceso, perfil y avisos |
+| `servidor/rutas/plan.js` | Rutas de los ejercicios y del plan de entrenamiento |
 | `sql/raceready.sql` | Crea la base de datos y añade los datos iniciales |
 | `pruebas/prueba_servidor.js` | Prueba el servidor sin tocar la base de datos real |
-| `pruebas/prueba_publico_js.js` | Prueba los archivos de `publico/js/` con una página y un servidor falsos |
+| `pruebas/prueba_publico_js.js` | Prueba archivos de `publico/js/` con una página y un servidor falsos |
+| `pruebas/prueba_plan.js` | Prueba el servidor, las rutas del plan y las 4 páginas del plan y el entrenamiento |
 
 ### Páginas
 
@@ -82,6 +85,10 @@ El proyecto está en desarrollo.
 | `publico/js/registro.js` | Crea la cuenta y comprueba que las dos contraseñas coincidan |
 | `publico/js/perfil.js` | Muestra y cambia el perfil, cierra la sesión y borra la cuenta |
 | `publico/js/notificaciones.js` | Carga y guarda los avisos elegidos |
+| `publico/js/plan.js` | Muestra los 7 días del plan activo |
+| `publico/js/crear-plan.js` | Envía el formulario para crear un plan |
+| `publico/js/entrenamiento.js` | Muestra la sesión de un día y sus ejercicios |
+| `publico/js/modificar-entrenamiento.js` | Carga un ejercicio del plan y guarda sus cambios |
 
 ## Cómo se ejecuta
 
@@ -116,14 +123,15 @@ Abre `http://127.0.0.1:3000` en el navegador, o cambia el 3000 por tu puerto. So
 
 ### Ver solo las pantallas
 
-Para ver el diseño no hace falta instalar nada: abre `publico/index.html` o `publico/dashboard.html` en el navegador. Sin el servidor no funcionan el inicio de sesión, el registro, el perfil ni las notificaciones.
+Para ver el diseño no hace falta instalar nada: abre `publico/index.html` o `publico/dashboard.html` en el navegador. Sin el servidor no funcionan las páginas que usan la API: inicio de sesión, registro, perfil, notificaciones, plan, crear plan, entrenamiento y modificar entrenamiento.
 
 ### Pasar las pruebas
 
-Prueba del servidor, después de `npm install`:
+Pruebas del servidor y del plan, después de `npm install`:
 
 ```bash
 node pruebas/prueba_servidor.js
+node pruebas/prueba_plan.js
 ```
 
 Cada caso muestra `BIEN` o `FALLO`.
@@ -136,13 +144,15 @@ node pruebas/prueba_publico_js.js
 
 Cada caso muestra `BIEN` o `MAL`, y al final sale el total. Las líneas `SOLO VER` enseñan un resultado sin comprobarlo.
 
-Ninguna de las dos necesita MySQL ni el archivo `.env`.
+Ninguna de las tres necesita MySQL ni el archivo `.env`.
 
 ## Cómo funciona por dentro
 
 ### Servidor
 
-Usa Node.js y Express. `servidor.js` muestra los archivos de `publico/` y envía a `rutas/usuarios.js` las peticiones que empiezan por `/api`. Las respuestas de la API son JSON.
+Usa Node.js y Express. `servidor.js` muestra los archivos de `publico/` y envía las peticiones que empiezan por `/api` a `rutas/usuarios.js` y `rutas/plan.js`. Si la ruta no existe, responde con un error 404. Las respuestas de la API son JSON.
+
+**Usuarios:**
 
 | Método | Ruta | Qué hace | Necesita sesión |
 |---|---|---|---|
@@ -154,6 +164,25 @@ Usa Node.js y Express. `servidor.js` muestra los archivos de `publico/` y envía
 | DELETE | `/api/yo` | Borra la cuenta. Pide la contraseña | Sí |
 | GET | `/api/avisos` | Devuelve los avisos elegidos | Sí |
 | PUT | `/api/avisos` | Cambia los avisos | Sí |
+
+**Plan:**
+
+| Método | Ruta | Qué hace | Necesita sesión |
+|---|---|---|---|
+| GET | `/api/ejercicios` | Devuelve los ejercicios. Se pueden filtrar con `?categoria=` | Sí |
+| GET | `/api/plan` | Devuelve el plan activo con sus días y ejercicios, o `null` si no hay | Sí |
+| POST | `/api/planes` | Crea un plan y lo deja como activo | Sí |
+| PUT | `/api/sesion-ejercicios/:id` | Cambia un ejercicio del plan o lo mueve de día | Sí |
+
+**Crear un plan:** el plan nuevo copia los días y ejercicios de la plantilla, y los planes anteriores del usuario dejan de estar activos. Todo se guarda junto: si algo falla, no se guarda nada. Por ahora el objetivo y la duración se guardan, pero no cambian los ejercicios.
+
+**Modificar un ejercicio:**
+
+- Solo se pueden cambiar los ejercicios de los planes propios.
+- Las series van de 1 a 20.
+- La cantidad es un número, como `10`, o un rango, como `6-8`.
+- El peso es opcional y va de 0 a 9999,9 kg.
+- Al cambiar de día, el ejercicio se pone el último. No se puede mover a un día de descanso.
 
 **Seguridad:**
 
@@ -176,7 +205,7 @@ Las sesiones se guardan en la memoria del servidor, así que se pierden al reini
 
 ### JavaScript del navegador
 
-No usa librerías. Las páginas de inicio de sesión, registro, perfil y notificaciones cargan primero `comun.js` y después su propio archivo.
+No usa librerías. Las páginas que usan la API necesitan `comun.js` y su propio archivo.
 
 La función principal de `comun.js` es `pedir()`, que envía las peticiones a la API y devuelve la respuesta:
 
@@ -194,13 +223,17 @@ Todas comparten `estilos.css`, que guarda los colores en variables y limita el a
 
 **Acceso:** la portada lleva a `login.html`, y desde ahí se llega a `registro.html` y `recuperar.html`. Al iniciar sesión o crear una cuenta se pasa a `dashboard.html`. La contraseña del registro debe tener entre 8 y 72 caracteres, y las dos tienen que ser iguales.
 
-**Entrenamiento:** el recorrido es `dashboard.html` o `plan.html` → `entrenamiento.html` → `en-entrenamiento.html`. El día se indica con `?dia=`, de 1 (lunes) a 7 (domingo), pero por ahora se ve siempre el ejemplo del lunes. En `modificar-entrenamiento.html`, la lista de ejercicios aún está vacía.
+**Plan:** `plan.html` muestra los 7 días del plan activo. Cada día lleva a su entrenamiento, menos los de descanso. Si no hay plan, sale un aviso. En `crear-plan.html` se elige el nombre, el objetivo (preparar una competición, mejorar fuerza o mejorar resistencia) y la duración (4, 8 o 12 semanas). Al guardar se vuelve a `plan.html`.
+
+**Entrenamiento:** el recorrido es `dashboard.html` o `plan.html` → `entrenamiento.html` → `en-entrenamiento.html`. El día se indica con `?dia=`, de 1 (lunes) a 7 (domingo). En `entrenamiento.html`, si falta o no es válido, se usa el día de hoy. Los días de descanso no tienen botón para iniciar. `en-entrenamiento.html` todavía muestra siempre el ejemplo del lunes.
+
+**Modificar entrenamiento:** se abre desde el enlace "Modificar" de cada ejercicio, que se indica con `?id=`. El formulario aparece con los datos actuales y la lista de ejercicios agrupada por categoría. Al guardar se vuelve al día en el que queda el ejercicio.
 
 **Progreso:** el recorrido es `progreso.html` → `historial.html`. La gráfica es un dibujo SVG fijo: si la línea baja, el tiempo mejora. Los filtros todavía no la cambian y la pestaña "Detalle del WOD" aún no se puede abrir.
 
 **Competiciones:** el recorrido es `competiciones.html` → `checklist.html`. La competición se indica con `?id=`, pero por ahora se ve siempre el ejemplo de DEKA FIT. Las casillas se pueden marcar, pero no se guardan.
 
-**Prueba de nivel:** cada prueba tiene minutos y segundos. Ningún campo es obligatorio, así que se puede rellenar solo una.
+**Prueba de nivel:** cada prueba tiene minutos y segundos. Ningún campo es obligatorio, así que se puede rellenar solo una. Todavía no se guarda.
 
 **Perfil:** carga los datos del usuario y permite cambiar el nombre y el nivel (Principiante, Intermedio o Avanzado). Enlaza con el historial, crear plan, competiciones, prueba de nivel y notificaciones. La zona para borrar la cuenta está oculta, se abre al pulsar su enlace y pide la contraseña. Al cerrar sesión o borrar la cuenta se vuelve a `login.html`.
 
@@ -216,6 +249,6 @@ Tiene 11 tablas:
 - **Progreso:** `entrenamientos` (historial) y `marcas` (tiempos).
 - **Competiciones:** `competiciones` y `checklist`.
 
-Incluye 40 ejercicios, las 8 estaciones de Hyrox y un plan semanal de plantilla, que es el que no tiene usuario (`usuario_id` vacío).
+Incluye 40 ejercicios, las 8 estaciones de Hyrox y un plan semanal de plantilla, que es el que no tiene usuario (`usuario_id` vacío). Sin esa plantilla no se pueden crear planes.
 
 Al crear una cuenta se guardan juntos el usuario y sus avisos: si algo falla, no se guarda ninguno. Al borrar un usuario se borran también sus planes, entrenamientos, marcas, competiciones y avisos.

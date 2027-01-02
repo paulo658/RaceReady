@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Modificar entrenamiento - RaceReady</title>
   <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/comun.js" defer></script>
+  <script src="js/modificar-entrenamiento.js" defer></script>
 </head>
 <body>
   <main class="pantalla">
@@ -17,7 +19,7 @@
     <form id="form-modificar" method="post">
       <div class="campo">
         <label for="ejercicio_id">Ejercicio</label>
-        <!-- La lista de ejercicios se rellenará desde la base de datos -->
+        <!-- modificar-entrenamiento.js pone aquí los ejercicios, agrupados por categoría -->
         <select id="ejercicio_id" name="ejercicio_id" required>
           <option value="">Elige un ejercicio</option>
         </select>
